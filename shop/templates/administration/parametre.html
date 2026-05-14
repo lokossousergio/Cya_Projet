@@ -1,0 +1,426 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Articles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="{% static 'css_admin/admin.css'%}">
+
+
+</head>
+<body>
+
+<!-- BOUTON HAMBURGER -->
+<button class="btn d-md-none position-fixed bg-white border rounded-3 shadow-sm"
+        style="top:12px;left:12px;width:42px;height:42px;z-index:1050;"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+  <i class="bi bi-list fs-5"></i>
+</button>
+
+<!-- SIDEBAR DESKTOP -->
+<aside class="sidebar d-none d-md-block shadow-lg">
+    <div class="brand d-flex align-items-center justify-content-center  border-bottom">
+     <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+
+  </div>
+  <nav class="mt-3">
+    <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+    <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+    <a href="{% url 'commandes-attente' %}" class="nav-link"><i class="bi bi-hourglass-split"></i> En attente</a>
+    <a href="{% url 'commandes-confirmees' %}" class="nav-link"><i class="bi bi-check-circle"></i> Confirmées</a>
+    <a href="{% url 'commandes-livrees' %}" class="nav-link"><i class="bi bi-truck"></i> Livrées</a>
+      <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+    <a href="{% url 'liste-users' %}" class="nav-link"><i class="bi bi-people"></i>Clients</a>
+    <a href="{% url 'liste-articles' %}" class="nav-link "><i class="bi bi-bag"></i> Articles</a>
+      <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+      <a href="{% url 'parametres' %}" class="nav-link active"><i class="bi bi-gear"></i> Paramètres</a>
+  </nav>
+</aside>
+
+<!-- SIDEBAR MOBILE -->
+<div class="offcanvas offcanvas-start d-md-none shadow-lg" tabindex="-1" id="sidebarOffcanvas" style="width:220px;">
+  <div class="offcanvas-header border-bottom py-3">
+            <div class="w-100 text-center">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="img-fluid"
+             style="height:70px; width:auto;">
+    </div>
+  
+
+  </div>
+  <div class="offcanvas-body p-0">
+    <nav class="mt-2">
+      <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+      <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+      <a href="{% url 'commandes-attente' %}" class="nav-link"><i class="bi bi-hourglass-split"></i> En attente</a>
+      <a href="{% url 'commandes-confirmees' %}" class="nav-link"><i class="bi bi-check-circle"></i> Confirmées</a>
+      <a href="{% url 'commandes-livrees' %}" class="nav-link"><i class="bi bi-truck"></i> Livrées</a>
+        <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+      <a href="{% url 'liste-users' %}" class="nav-link"><i class="bi bi-people"></i>Clients</a>
+      <a href="{% url 'liste-articles' %}" class="nav-link "><i class="bi bi-bag"></i> Articles</a>
+      <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+      <a href="{% url 'parametres' %}" class="nav-link active"><i class="bi bi-gear"></i> Paramètres</a>
+    </nav>
+  </div>
+</div>
+
+<!-- MAIN -->
+
+     
+ 
+  <!-- ==============message d'alerte======================== -->
+{% if messages %}
+  {% for message in messages %}
+  <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-body p-4 text-center">
+
+          <!-- Icône success -->
+          {% if message.tags == 'success' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-check-circle text-success fs-4"></i>
+          </div>
+          {% endif %}
+
+          <!-- Icône error -->
+          {% if message.tags == 'error' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-x-circle text-danger fs-4"></i>
+          </div>
+          {% endif %}
+
+          <p class="text-muted small mb-4">{{ message }}</p>
+
+          <button style="background-color:#9B30D0;" 
+                  class="text-white btn rounded-pill px-4" 
+                  data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+
+
+
+<main class="main">
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+        <div class="modal-content border-0 rounded-4">
+          <div class="modal-body p-4 text-center">
+            {% if message.tags == 'success' %}
+            <div class="mb-3" style="width:52px;height:52px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+              <i class="bi bi-check-circle text-success fs-4"></i>
+            </div>
+            {% endif %}
+            {% if message.tags == 'error' %}
+            <div class="mb-3" style="width:52px;height:52px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+              <i class="bi bi-x-circle text-danger fs-4"></i>
+            </div>
+            {% endif %}
+            <p class="text-muted small mb-4">{{ message }}</p>
+            <button style="background-color:#9B30D0;"
+                    class="text-white btn rounded-pill px-4"
+                    data-bs-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="topbar mb-4">
+    <div>
+      <h5>Paramètres</h5>
+      <p class="text-muted small mb-0">Gestion de votre compte</p>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+
+      <!-- Carte infos -->
+      <div class="table-card mb-3">
+        <div class="table-card-header">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar">{{ admin.prenom_admin|slice:":1" }}{{ admin.nom_admin|slice:":1" }}</div>
+            <div>
+              <div class="fw-semibold" style="font-size:15px;">{{ admin.prenom_admin }} {{ admin.nom_admin }}</div>
+              <div class="text-muted small">{{ admin.mail_admin }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="param-info-grid">
+          <div>
+            <div class="param-info-label">Prénom</div>
+            <div class="param-info-value">{{ admin.prenom_admin }}</div>
+          </div>
+          <div>
+            <div class="param-info-label">Nom</div>
+            <div class="param-info-value">{{ admin.nom_admin }}</div>
+          </div>
+          <div>
+            <div class="param-info-label">Email</div>
+            <div class="param-info-value">{{ admin.mail_admin }}</div>
+          </div>
+  
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="table-card">
+
+        <div class="param-action-row">
+          <div class="param-action-left">
+            <i class="bi bi-pencil-square"></i>
+            <div>
+              <p class="param-action-title">Modifier mes informations</p>
+              <p class="param-action-sub">Nom, email, téléphone, mot de passe</p>
+            </div>
+          </div>
+          <div class="param-action-btn">
+            <button class="btn btn-violet w-100"
+                    data-bs-toggle="modal" data-bs-target="#modalModifierProfil">
+              <i class="bi bi-pencil me-1"></i>Modifier
+            </button>
+          </div>
+        </div>
+
+        <div class="param-action-row">
+          <div class="param-action-left">
+            <i class="bi bi-box-arrow-right"></i>
+            <div>
+              <p class="param-action-title">Se déconnecter</p>
+              <p class="param-action-sub">Fermer la session en cours</p>
+            </div>
+          </div>
+          <div class="param-action-btn">
+            <form action="{% url 'deconnexion-admin' %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-secondary rounded-pill px-4 ">
+                <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="param-action-row">
+          <!-- <div class="param-action-left">
+            <i class="bi bi-trash text-danger"></i>
+            <div>
+              <p class="param-action-title text-danger">Supprimer mon compte</p>
+              <p class="param-action-sub">Cette action est irréversible</p>
+            </div>
+          </div> -->
+          <!-- <div class="param-action-btn">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#deleteadminModal"
+               class="btn btn-outline-danger rounded-pill px-4">
+              <i class="bi bi-trash me-1"></i>Supprimer
+            </a>
+          </div> -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal suppression compte -->
+  <!-- <div class="modal fade" id="deleteadminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-body p-4 text-center">
+          <div class="mb-3" style="width:52px;height:52px;background:#fef2f2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-exclamation-triangle text-danger fs-4"></i>
+          </div>
+          <h6 class="fw-semibold mb-1">Supprimer votre compte ?</h6>
+          <p class="text-muted small mb-4">
+            Vous allez supprimer définitivement <strong>{{ admin.prenom_admin }} {{ admin.nom_admin }}</strong>. Cette action est irréversible.
+          </p>
+          <div class="d-flex gap-2 justify-content-center">
+            <button class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Annuler</button>
+            <form action="{% url 'supprimer-compte-admin' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="id_admin" value="{{ admin.id }}">
+              <button type="submit" class="btn btn-danger rounded-pill px-4">Supprimer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Modal modification profil -->
+  <div class="modal fade" id="modalModifierProfil" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0">
+        <div class="modal-header border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar">{{ admin.prenom_admin|slice:":1" }}{{ admin.nom_admin|slice:":1" }}</div>
+            <div>
+              <div class="fw-semibold" style="font-size:14px;">Modifier mes informations</div>
+              <small class="text-muted">{{ admin.prenom_admin }} {{ admin.nom_admin }}</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form method="POST" action="{% url 'modifier-info-admin' %}">
+            {% csrf_token %}
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label small text-uppercase text-muted fw-semibold">Prénom</label>
+                <input type="text" name="prenom_admin" class="form-control"
+                       value="{{ admin.prenom_admin }}" required id="prenom">
+                       <small class="form-text small mt-1" style="font-size:11px; color:brown;" id="prenom_msg">Le prénom est requis.</small>
+              </div>
+              <div class="col-6">
+                <label class="form-label small text-uppercase text-muted fw-semibold">Nom</label>
+                <input type="text" name="nom_admin" class="form-control"
+                       value="{{ admin.nom_admin }}" required id="nom">
+                       <small class="form-text small mt-1" style="font-size:11px; color:brown;" id="nom_msg">Le nom est requis.</small>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-uppercase text-muted fw-semibold">Email</label>
+              <input type="email" name="mail_admin" class="form-control"
+                     value="{{ admin.mail_admin }}" required id="mail">
+                      <small class="form-text small mt-1" style="font-size:11px; color:brown;" id="msg_email">L'email est invalide.</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-uppercase text-muted fw-semibold">Nouveau mot de passe</label>
+              <input type="password" name="password_admin" class="form-control"
+                     placeholder="Laisser vide pour ne pas changer" id="mdp">
+                     <small class="form-text small mt-1" style="font-size:11px; color:brown;" id="mdp_msg">Le mot de passe doit contenir au moins 6 caractères.</small>
+            </div>
+            <div class="modal-footer bg-light border-top px-0 pb-0">
+              <button type="button" class="btn btn-outline-secondary btn-sm"
+                      data-bs-dismiss="modal">Annuler</button>
+              <button type="submit" class="btn btn-sm text-white" style="background:#6b1fa0;" id="btn">
+                <i class="bi bi-floppy me-1"></i>Enregistrer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var myModal = new bootstrap.Modal(document.getElementById('alertModal'));
+    myModal.show();
+  });
+</script>
+</body>
+</html>
+
+<script>
+  const prenom =document.getElementById('prenom');
+  const prenom_msg =document.getElementById('prenom_msg');
+  prenom.addEventListener('input', function() {
+    if (prenom.value.trim() === '') {
+      prenom_msg.style.display = 'block';
+      prenom.style.borderColor = 'brown';
+    } else {
+      prenom_msg.style.display = 'none';
+      prenom.style.borderColor = 'green';
+    }
+  });
+
+  const nom =document.getElementById('nom');
+  const nom_msg =document.getElementById('nom_msg');
+  nom.addEventListener('input', function() {
+    if (nom.value.trim() === '') {
+      nom_msg.style.display = 'block';
+      nom.style.borderColor = 'brown';
+    } else {
+      nom_msg.style.display = 'none';
+      nom.style.borderColor = 'green';
+    }
+  });
+
+  const mail =document.getElementById('mail');
+  const msg_email =document.getElementById('msg_email');  
+  mail.addEventListener('input', function() {
+    if (/^[^\s@]+@gmail+\.com+$/.test(mail.value)) {
+      msg_email.style.display = 'none';
+      mail.style.borderColor = 'green';
+    } else {
+      msg_email.style.display = 'block';
+      mail.style.borderColor = 'brown';
+    }
+  });
+
+  const mdp =document.getElementById('mdp');
+  const mdp_msg =document.getElementById('mdp_msg');
+  mdp.addEventListener('input', function() {
+    if (mdp.value.length > 0 && mdp.value.length < 6) {
+      mdp_msg.style.display = 'block';
+      mdp.style.borderColor = 'brown';
+    } else {
+      mdp_msg.style.display = 'none';
+      mdp.style.borderColor = 'green';
+    }
+  });
+
+
+  const btn =document.getElementById('btn');
+  btn.addEventListener('click', function(event) {
+    if (prenom.value.trim() === '') {
+      event.preventDefault();
+      prenom_msg.style.display = 'block';
+      prenom.style.borderColor = 'brown';
+    }
+    if (nom.value.trim() === '') {
+      event.preventDefault();
+      nom_msg.style.display = 'block';
+      nom.style.borderColor = 'brown';
+    }
+    if (!/^[^\s@]+@gmail+\.com+$/.test(mail.value)) {
+      event.preventDefault();
+      msg_email.style.display = 'block';
+      mail.style.borderColor = 'brown';
+    }
+    if (mdp.value.length > 0 && mdp.value.length < 6) {
+      event.preventDefault();
+      mdp_msg.style.display = 'block';
+      mdp.style.borderColor = 'brown';
+    }
+    if (prenom.value.trim() !== '' && nom.value.trim() !== '' && /^[^\s@]+@gmail+\.com+$/.test(mail.value) && (mdp.value.length === 0 || mdp.value.length >= 6)) {
+       prenom_msg.style.display = 'none';
+       prenom.style.borderColor = 'green';
+       nom_msg.style.display = 'none';
+       nom.style.borderColor = 'green';
+       msg_email.style.display = 'none';
+       mail.style.borderColor = 'green';
+       mdp_msg.style.display = 'none';
+       mdp.style.borderColor = 'green';
+     }
+  });
+prenom_msg.style.display = 'none';
+nom_msg.style.display = 'none';
+msg_email.style.display = 'none';
+mdp_msg.style.display = 'none';
+
+
+</script>

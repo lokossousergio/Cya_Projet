@@ -1,0 +1,184 @@
+:root{
+    --ma-couleur:#481E52;
+
+
+}
+
+body{
+    background: linear-gradient(
+        135deg,
+        rgba(155, 48, 208, 0.08),
+        #ffffff
+    )
+}
+
+.btn:focus,
+.btn:active,
+.btn-check:focus + .btn,
+.btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+:root{
+ 
+
+}
+.text-coloree {
+    color: blue !important;
+}
+/* Bordure personnalisée */
+.border-ma-couleur {
+    border: 1px solid var(--ma-couleur) !important; /* ⚡ important pour override bootstrap */
+}
+
+
+/* Si tu veux retirer le top */
+.border-top-0-ma-couleur {
+    border-top: 0 !important;
+}
+
+
+/* Texte tapé par l’utilisateur */
+.input-ma-couleur {
+    color: var(--ma-couleur);       /* couleur du texte */
+             /* un peu plus gras */
+}
+
+/* Placeholder */
+.input-ma-couleur::placeholder {
+    color: #481E52;                  /* couleur plus claire pour le placeholder */
+    opacity: 1;                       /* pour s'assurer que la couleur s'affiche */
+    font-style: italic;              /* optionnel : style italique */
+}
+
+
+
+
+
+
+/* Bouton loupe à l’intérieur */
+.btn-loupe {
+    background-color: var(--ma-couleur);
+    border: none;
+    border-top-right-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+    color: white;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.btn-loupe:hover {
+    background-color: #481E52;
+}
+
+
+/* input focus */
+
+
+/*** Spinner Start ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+ }
+
+ #spinner.show {
+     transition: opacity .8s ease-out, visibility 0s linear .0s;
+     visibility: visible;
+     opacity: 1;
+ }
+
+ .back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s;
+    z-index: 99;
+}
+/*** Spinner End ***/
+
+
+.btn-square,
+.btn-sm-square,
+.btn-md-square,
+.btn-lg-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+}
+
+.btn.border-secondary {
+    transition: 0.5s;
+}
+
+.btn.border-secondary:hover {
+    background: var() !important;
+    color: var(--bs-white) !important;
+}
+
+/*** Topbar Start ***/
+.fixed-top {
+    transition: 0.5s;
+    background: var(--bs-white);
+    border: 0;
+}
+
+.topbar {
+    padding: 20px;
+    border-radius: 230px 100px;
+}
+
+.topbar .top-info {
+    font-size: 15px;
+    line-height: 0;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .top-link {
+    font-size: 15px;
+    line-height: 0;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .top-link a {
+    letter-spacing: 1px;
+}
+
+.topbar .top-link a small:hover {
+    color: var() !important;
+    transition: 0.5s;
+}
+
+.topbar .top-link a small:hover i {
+    color: var(--bs-primary) !important;
+}
+/*** Topbar End ***/
+
+/*** Navbar Start ***/
+.navbar .navbar-nav .nav-link {
+    padding: 10px 15px;
+    font-size: 16px;
+    transition: .5s;
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+

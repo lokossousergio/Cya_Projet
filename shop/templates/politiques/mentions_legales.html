@@ -1,0 +1,806 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Conditions Générales de Vente</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="{% static 'lib/lightbox/css/lightbox.min.css'%}" rel="stylesheet">
+        <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css'%}" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="{% static 'css/fontawesome/css/all.min.css'%}">
+
+      <link rel="stylesheet" href="{% static 'css/style.css'%}">
+       <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+
+
+       
+    <style>
+        .panier-vide{
+    text-align:center;
+    padding:40px;
+}
+
+.panier-icon{
+    font-size:70px;
+    color:#444;
+}
+   
+
+        .cart-card {
+            background;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .summary-card {
+            background: #ededed;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .product-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .quantity-box button {
+            width: 40px;
+            height: 40px;
+        }
+
+        .quantity-box input {
+            width: 50px;
+            text-align: center;
+            height: 40px;
+        }
+
+        .btn-green {
+            background-color:  var(--bs-secondary);
+            color: white;
+        }
+
+        .btn-green:hover {
+            background-color: var(--bs-secondary);
+            color: white;
+        }
+
+            .s i{
+        color: black;
+    }
+    </style>
+</head>
+
+
+<body>
+
+  
+
+  <!-- ==============message d'alerte======================== -->
+{% if messages %}
+  {% for message in messages %}
+  <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-body p-4 text-center">
+
+          <!-- Icône success -->
+          {% if message.tags == 'success' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-check-circle text-success fs-4"></i>
+          </div>
+          {% endif %}
+
+          <!-- Icône error -->
+          {% if message.tags == 'error' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-x-circle text-danger fs-4"></i>
+          </div>
+          {% endif %}
+
+          <p class="text-muted small mb-4">{{ message }}</p>
+
+          <button style="background-color:#9B30D0;" 
+                  class="text-white btn rounded-pill px-4" 
+                  data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+
+   
+<style>
+@keyframes navSlideDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.navbar-cya {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(155, 48, 208, 0.15);
+  animation: navSlideDown 0.5s ease both;
+}
+
+.nav-icon-link {
+  transition: transform 0.2s ease, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-icon-link:hover { transform: translateY(-3px); color: #9B30D0 !important; }
+.nav-icon-link:hover i { color: #9B30D0 !important; }
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+.navbar-brand:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.search-wrapper {
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  border: 1.5px solid #e0caf5 !important;
+  border-radius: 999px;
+  padding: 8px 44px 8px 16px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.search-input:focus {
+  border-color: #9B30D0 !important;
+  box-shadow: 0 0 0 3px rgba(155, 48, 208, 0.12) !important;
+  outline: none;
+}
+
+.search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #9B30D0;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+  
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .search-input {
+    font-size: 11px;
+
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100% !important;
+    flex: 1 !important;
+    margin-right: 6px !important;  /* ← petit espace à droite */
+  }
+
+  /* force le parent à ne pas centrer mais à étirer */
+  .d-flex.justify-content-center.flex-grow-1.mx-2 {
+    justify-content: stretch !important;
+    margin-left: 6px !important;
+    margin-right: 0 !important;
+  }
+
+  .search-input {
+    font-size: 11px;
+    padding: 7px 40px 7px 14px;
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand-logo  { height: 48px !important; }
+  .brand-title { font-size: 11px !important; letter-spacing: 1.5px !important; }
+  .brand-sub   { font-size: 8px !important;  letter-spacing: 3px !important; }
+}
+
+
+</style>
+
+
+
+<div class="container-fluid fixed-top navbar-cya " id="main-navbar">
+  <div class="container px-0">
+    <nav class="navbar navbar-light navbar-expand-xl flex-nowrap">
+
+      <!-- LOGO : exactement comme l'original -->
+      <a href="" class="navbar-brand d-flex align-items-center gap-2 py-2">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="Cya Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+        <div class="d-flex flex-column lh-1">
+          <span class="brand-title"
+                style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#6B1FA0; letter-spacing:2px;">
+            CYA BEAUTY
+          </span>
+          <span class="brand-sub"
+                style="font-family:Georgia,serif; font-size:10px; color:#9B30D0; letter-spacing:5px;">
+            EMPIRE
+          </span>
+        </div>
+      </a>
+
+      <!-- CONTENU DROITE : exactement comme l'original -->
+      <div class="d-flex flex-grow-1 justify-content-between align-items-center flex-nowrap">
+
+        <!-- SEARCH : exactement comme l'original -->
+        <div class="d-flex justify-content-center flex-grow-1 mx-2"  style="visibility: hidden;">
+          <div class="search-wrapper">
+            <input type="text"
+                   class="search-input"
+                   placeholder="Recherchez des produits"
+                   id="search">
+            <button class="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ICÔNES : exactement comme l'original -->
+        <div class="d-flex align-items-center ms-3 flex-shrink-0 gap-5 d-none d-md-flex">
+          <a href="{% url 'panier' %}" class="position-relative nav-icon-link text-dark ">
+            <i class="bi bi-cart" style="font-size:22px;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ len_panier }}</span>
+          </a>
+          <a href="{% url 'commandes' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-file-earmark-text" style="font-size:22px;"></i>
+          </a>
+          <a href="{% url 'user' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-person" style="font-size:30px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+<div class="container py-4">
+  <h1>Mentions Légales</h1>
+  
+
+
+  <h2>1. Éditeur du site</h2>
+  <p>Le présent site est édité par :</p>
+  <ul>
+    <li><strong>Nom de l'entreprise :</strong> Cya Beauty Empire</li>
+    <li><strong>Activité :</strong> Vente de produits cosmétiques</li>
+    <li><strong>Adresse :</strong> Cotonou, Bénin, Afrique de l'Ouest</li>
+    <li><strong>Téléphone :</strong> +229 01 55 84 62 32</li>
+    <li><strong>Email :</strong> 
+        <a href="mailto:Beautyempireskin9@gmail.com" style="color: #9B30D0;">
+        Beautyempireskin9@gmail.com</a></li>
+  </ul>
+
+
+
+  <h2>2. Système de paiement</h2>
+  <p>Les paiements en ligne sont traités par :</p>
+  <ul>
+    <li><strong>Prestataire :</strong> FedaPay</li>
+    <li><strong>Siège :</strong> Cotonou, Bénin</li>
+    <li><strong>Site web :</strong> 
+        <a href="https://fedapay.com" target="_blank" style="color: #9B30D0;">
+        fedapay.com</a></li>
+  </ul>
+
+  <h2>3. Propriété intellectuelle</h2>
+  <p>
+    L'ensemble du contenu publié sur ce site (textes, images, 
+    logos, graphismes, descriptions de produits) est la propriété 
+    exclusive d'Cya Beauty Empire.
+  </p>
+  <p>
+    Toute reproduction, représentation, modification, publication 
+    ou adaptation de tout ou partie des éléments du site, quel que 
+    soit le moyen ou le procédé utilisé, est interdite sans 
+    autorisation écrite préalable d'Cya Beauty Empire.
+  </p>
+
+  <h2>4. Cadre légal</h2>
+  <p>
+    Le présent site est soumis à la législation béninoise, 
+    notamment :
+  </p>
+  <ul>
+    <li>La Loi N° 2009-09 du 22 Mai 2009 portant protection 
+        des données à caractère personnel en République du Bénin</li>
+    <li>La Loi N° 2017-20 du 20 Avril 2018 portant Code du 
+        Numérique en République du Bénin</li>
+    <li>La Loi N° 2020-35 du 06 Janvier 2021 modifiant 
+        le Code du Numérique</li>
+  </ul>
+
+  <h2>5. Protection des données personnelles</h2>
+  <p>
+    Conformément à la législation béninoise en vigueur, Cya Beauty Empire 
+    déclare ses traitements de données personnelles 
+    auprès de l'Autorité de Protection des Données Personnelles 
+    (APDP) du Bénin.
+  </p>
+  <p>
+    Pour toute question relative à vos données personnelles, 
+    consultez notre 
+    <a href="{% url 'confidentialite' %}" style="color: #9B30D0;">
+    Politique de Confidentialité</a>.
+  </p>
+
+  <h2>6. Responsabilité</h2>
+  <p>
+    Cya Beauty Empire s'efforce d'assurer l'exactitude et la 
+    mise à jour des informations publiées sur ce site. Cependant, 
+    nous déclinons toute responsabilité pour :
+  </p>
+  <ul>
+    <li>Les erreurs ou omissions dans les informations publiées</li>
+    <li>Les interruptions ou indisponibilités du site</li>
+    <li>Les dommages résultant d'une intrusion malveillante</li>
+    <li>
+      Les retards de livraison dus à des circonstances 
+      indépendantes de notre volonté
+    </li>
+  </ul>
+
+
+
+  <h2>7. Droit applicable et juridiction</h2>
+  <p>
+    Les présentes mentions légales sont soumises au droit béninois. 
+    Tout litige relatif à l'utilisation du site sera soumis à la 
+    juridiction compétente de Cotonou, Bénin.
+  </p>
+
+
+
+</div>
+
+
+
+
+
+<!-- ====================================== -->
+<style>
+.bottom-nav {
+  background: #ffffff;
+  box-shadow: 0 -4px 20px rgba(155, 48, 208, 0.12);
+  padding: 8px 0;
+  animation: slideUp 0.4s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+  color: #aaa;
+  transition: color 0.2s, transform 0.2s;
+  padding: 4px 0;
+  position: relative;
+  gap: 3px;
+}
+
+.bottom-nav-link i {
+  font-size: 22px;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), color 0.2s;
+}
+
+.bottom-nav-link small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.bottom-nav-link:hover,
+.bottom-nav-link.active {
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active i {
+  transform: translateY(-3px) scale(1.15);
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: #9B30D0;
+  border-radius: 999px;
+}
+
+.bottom-nav-link:hover i {
+  transform: translateY(-3px) scale(1.1);
+}
+
+
+.bnav-badge {
+  position: absolute;
+  top: 0px;
+  right: calc(50% - 22px);
+  background: #e53935;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+}
+
+
+@media (max-width: 768px){
+    body{
+        padding-bottom:75px !important;    
+    }
+}
+</style>
+
+<nav class="navbar fixed-bottom bottom-nav d-md-none">
+  <div class="container-fluid d-flex flex-nowrap justify-content-between px-2">
+
+    <a href="{% url 'index' %}" class="bottom-nav-link ">
+      <i class="bi bi-house"></i>
+      <small>Accueil</small>
+    </a>
+
+    <a href="{% url 'commandes' %}" class="bottom-nav-link">
+      <i class="bi bi-file-earmark-text"></i>
+      <small>Commandes</small>
+    </a>
+
+    <a href="{% url 'panier' %}" class="bottom-nav-link ">
+      <i class="bi bi-cart"></i>
+      {% if len_panier %}
+      <span class="bnav-badge">{{ len_panier }}</span>
+      {% endif %}
+      <small>Panier</small>
+    </a>
+
+    <a href="{% url 'user' %}" class="bottom-nav-link">
+      <i class="bi bi-person"></i>
+      <small>Compte</small>
+    </a>
+
+  </div>
+</nav>
+
+
+<!-- !-- ===== FOOTER ===== --> 
+<footer style="background:#2b0e33; color:white;">
+
+  <!-- Bande supérieure -->
+  <div style="border-bottom: 1px solid #2a2a2a;">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+
+        <!-- Logo -->
+        <div class="col-12 col-md-4">
+     <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2 py-2">
+  <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+       alt="Cya Beauty Empire"
+       class="brand-logo"
+       style="height:70px; width:auto; background:white; border-radius:8px; padding:4px;">
+  <div class="d-flex flex-column lh-1">
+    <span class="brand-title"
+          style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#fff; letter-spacing:2px;">
+      CYA BEAUTY
+    </span>
+    <span class="brand-sub"
+          style="font-family:Georgia,serif; font-size:10px; color:rgba(255,255,255,0.75); letter-spacing:5px;">
+      EMPIRE
+    </span>
+  </div>
+</a>
+          <p class="mb-0 mt-1" style="font-size:12px; color:#666;">Qualité garantie · Livraison rapide</p>
+        </div>
+
+        <!-- Slogan centre -->
+        <div class="col-12 col-md-4 text-md-center d-none d-md-block">
+          <span class="px-3 py-1 rounded-pill" style="background:#1a1a1a; font-size:12px; color:#888; border:1px solid #2a2a2a;">
+            <i class="fa fa-shield-alt me-1" style="color:#9B30D0;"></i> Achat sécurisé & garanti
+          </span>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="col-12 col-md-4 d-flex gap-2 justify-content-md-end">
+          <a href="https://www.facebook.com/share/1FVfi6bEWS/" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-facebook-f" style="font-size:13px;"></i>
+          </a>
+   
+          <a href="https://wa.me/2290155846232" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-whatsapp" style="font-size:13px;"></i>
+          </a>
+          <a href="https://www.tiktok.com/@cyabeautyempire?_r=1&_t=ZN-96DDmueyIdy" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-tiktok" style="font-size:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Corps principal -->
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Colonne 1 : À propos -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>À propos
+        </h6>
+        <p style="font-size:13px; line-height:1.8; color:#777;">
+          Votre boutique en ligne de confiance au Bénin. Nous proposons des produits de qualité avec une livraison rapide.
+        </p>
+        <div class="d-flex align-items-center gap-2 mt-3 p-2 rounded-3" style="background:#1a1a1a; border:1px solid #2a2a2a;">
+          <i class="fa fa-star" style="color:#9B30D0; font-size:13px;"></i>
+          <div>
+            <p class="mb-0 text-white" style="font-size:12px; font-weight:600;">4.8 / 5 — Excellent</p>
+            <p class="mb-0" style="font-size:11px; color:#666;">Basé sur 1 240+ avis clients</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne 2 : Infos boutique -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Infos boutique
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="#about" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> À propos de nous
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#contact" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Contactez-nous
+            </a>
+          </li>
+   
+
+
+   
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Mon compte -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Mon compte
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="{% url 'user' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon profil
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'commandes' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mes commandes
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'panier' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon panier
+            </a>
+          </li>
+
+          </li>
+   
+          <li>
+
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne 4 : Contact + paiement -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Contact
+        </h6>
+        <ul class="list-unstyled mb-4" style="font-size:13px;">
+          <li class="d-flex align-items-start gap-2 mb-3">
+            <i class="fa fa-map-marker-alt mt-1 flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <span style="color:#777;"> Cotonou<br>Bénin, Afrique de l'Ouest</span>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fa fa-envelope flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <a href="mailto:Beautyempireskin9@gmail.com" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              Beautyempireskin9@gmail.com
+            </a>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fab fa-whatsapp flex-shrink-0" style="color:#9B30D0; font-size:14px;"></i>
+            <a href="https://wa.me/2290155846232" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              +229 0155846232
+            </a>
+          </li>
+    
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Barre de copyright -->
+<div style="border-top:1px solid #1e1e1e; background:#0d0d0d;">
+  <div class="container py-3">
+    <div class="row align-items-center g-2">
+
+      <!-- Copyright -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          &copy; {% now "Y" %} Cya Beauty Empire. Tous droits réservés.
+        </p>
+      </div>
+
+      <!-- Liens légaux -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          <a href="{% url 'confidentialite' %}" class="text-decoration-none" style="color:#a3a2a2;">Politique de confidentialité</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'mentions-legales' %}" class="text-decoration-none" style="color:#a3a2a2;">Mentions légales</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'cgv' %}" class="text-decoration-none" style="color:#a3a2a2;">Conditions générales de vente</a>
+        </p>
+      </div>
+
+      <!-- Développeur -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          Conception et développement par 
+          <a href="https://sergiodev-portfolio.vercel.app/" class="text-decoration-none" style="color:#9B30D0;">DigiTech</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</footer>
+ 
+
+
+  
+        <!-- Copyright End -->
+
+
+
+        <!-- Back to Top -->
+           
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+
+    </body>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var myModal = new bootstrap.Modal(document.getElementById('alertModal'));
+    myModal.show();
+  });
+</script>

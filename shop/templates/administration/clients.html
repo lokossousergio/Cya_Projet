@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard—Clients</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="{% static 'css_admin/admin.css'%}">
+
+</head>
+<body>
+
+<!-- BOUTON HAMBURGER -->
+<button class="btn d-md-none position-fixed bg-white border rounded-3 shadow-sm"
+        style="top:12px;left:12px;width:42px;height:42px;z-index:1050;"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+  <i class="bi bi-list fs-5"></i>
+</button>
+
+<!-- SIDEBAR DESKTOP -->
+<aside class="sidebar d-none d-md-block shadow-lg">
+  <div class="brand d-flex align-items-center justify-content-center  border-bottom">
+     <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+           
+
+ 
+        
+  </div>
+  
+  <nav class="mt-3">
+    <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+    <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+    <a href="{% url 'commandes-attente' %}" class="nav-link"><i class="bi bi-hourglass-split"></i> En attente</a>
+    <a href="{% url 'commandes-confirmees' %}" class="nav-link"><i class="bi bi-check-circle"></i> Confirmées</a>
+    <a href="{% url 'commandes-livrees' %}" class="nav-link"><i class="bi bi-truck"></i> Livrées</a>
+      <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+    <a href="{% url 'liste-users' %}" class="nav-link active"><i class="bi bi-people"></i>Clients</a>
+    <a href="{% url 'liste-articles' %}" class="nav-link"><i class="bi bi-bag"></i> Articles</a>
+      <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+      <a href="{% url 'parametres' %}" class="nav-link"><i class="bi bi-gear"></i> Paramètres</a>
+  </nav>
+</aside>
+
+<!-- SIDEBAR MOBILE -->
+<div class="offcanvas offcanvas-start d-md-none shadow-lg" tabindex="-1" id="sidebarOffcanvas" style="width:220px;">
+  <div class="offcanvas-header border-bottom py-3">
+         <div class="w-100 text-center">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="img-fluid"
+             style="height:70px; width:auto;">
+    </div>
+  
+  </div>
+  <div class="offcanvas-body p-0">
+    <nav class="mt-2">
+      <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+      <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+      <a href="{% url 'commandes-attente' %}" class="nav-link"><i class="bi bi-hourglass-split"></i> En attente</a>
+      <a href="{% url 'commandes-confirmees' %}" class="nav-link"><i class="bi bi-check-circle"></i> Confirmées</a>
+      <a href="{% url 'commandes-livrees' %}" class="nav-link"><i class="bi bi-truck"></i> Livrées</a>
+        <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+      <a href="{% url 'liste-users' %}" class="nav-link active"><i class="bi bi-people"></i>Clients</a>
+      <a href="{% url 'liste-articles' %}" class="nav-link"><i class="bi bi-bag"></i> Articles</a>
+      <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+      <a href="{% url 'parametres' %}" class="nav-link"><i class="bi bi-gear"></i> Paramètres</a>
+    </nav>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar mb-4">
+    <div>
+      <h5>Clients</h5>
+      <p class="text-muted small mb-0">Gestion des comptes clients</p>
+    </div>
+    <div class="topbar-actions d-flex gap-2 align-items-center flex-wrap">
+      <div class="input-group" style="width:260px;">
+        <input type="text" class="search-input form-control" id="searchUser" placeholder="Rechercher un clients…"/>
+        <button class="btn-search"><i class="bi bi-search"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="stat-top">
+        <div class="icon" style="background:#fff3ec;color:#6b1fa0;"><i class="bi bi-people"></i></div>
+        <div><div class="val">{{ users|length }}</div><div class="lbl">Total clients</div></div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="stat-top">
+        <div class="icon" style="background:#eff6ff;color:#2563eb;"><i class="bi bi-person-plus"></i></div>
+        <div><div class="val" style="color:#2563eb;">{{ months_user }}</div><div class="lbl">Ce mois</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <div class="table-card-header">
+      <p class="fw-semibold mb-0" style="font-size:15px;">Liste des clients</p>
+      <span class="text-muted small">{{ users|length }} client(s)</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table user-table mb-0" id="userTable">
+        <thead>
+          <tr>
+            <th>Clients</th>
+            <th class="col-hide-mobile">Email</th>
+            <th class="col-hide-mobile">Téléphone</th>
+
+            <th class="col-hide-mobile">Inscription</th>
+    
+          </tr>
+        </thead>
+        <tbody>
+
+
+
+          {% for u in users %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="avatar">{{ u.nom_prenom|slice:":1" }}</div>
+                <div>
+                  <div class="fw-semibold" style="font-size:14px; white-space: nowrap;">{{ u.nom_prenom }} </div>
+                  <div class="text-muted d-md-none" style="font-size:12px; white-space: nowrap;">{{ u.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="col-hide-mobile text-muted" style="white-space: nowrap;">{{ u.mail }}</td>
+            <td class="col-hide-mobile text-muted" style="white-space: nowrap;">{{ u.telephone|default:"—" }}</td>
+   
+            <td class="col-hide-mobile text-muted" style="font-size:13px; white-space: nowrap;">{{ u.date_joined|date:"d F Y" }} 02-02-2005</td>
+  
+          </tr>
+
+ 
+
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-5">
+              <i class="bi bi-people fs-2 d-block mb-2"></i>
+              Aucun clients trouvé.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('searchUser').addEventListener('input', function() {
+    const val = this.value.toLowerCase();
+    document.querySelectorAll('#userTable tbody tr').forEach(function(row) {
+      row.style.display = row.textContent.toLowerCase().includes(val) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

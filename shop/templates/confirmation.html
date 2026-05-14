@@ -1,0 +1,1127 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>confirmation-achat</title>
+
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link href="{% static 'lib/lightbox/css/lightbox.min.css'%}" rel="stylesheet">
+        <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css'%}" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+           <link rel="stylesheet" href="{% static 'css/fontawesome/css/all.min.css'%}">
+
+      <link rel="stylesheet" href="{% static 'css/style.css'%}">
+       <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+
+
+       
+<!-- =====================SEO======================================== --> 
+
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Titre + Description (ce que Google affiche) -->
+  <title>CYA Beauty Empire — Cosmétiques & Beauté en ligne au Bénin</title>
+  <meta name="description" content="CYA Beauty Empire, votre boutique de cosmétiques en ligne au Bénin. Parfums, maquillage, soins du visage, soins des cheveux et du corps. Commandez et faites-vous livrer.">
+  <meta name="keywords" content="CYA Beauty Empire, cosmétiques Bénin, beauté en ligne, parfums Bénin, maquillage, soins visage, soins cheveux, soins corps, boutique beauté Cotonou">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="CYA Beauty Empire">
+  <link rel="canonical" href="https://www.cyabeautyempire.com/">
+
+  <!-- Icône dans l'onglet + Google -->
+  <link rel="icon" type="image/png" href="{% static 'css/img/1778010800118.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'css/img/1778010800118.png' %}">
+  <meta name="theme-color" content="#6b1fa0">
+
+  <!-- Aperçu WhatsApp / Facebook -->
+  <meta property="og:title" content="CYA Beauty Empire — Cosmétiques & Beauté en ligne au Bénin">
+  <meta property="og:description" content="Parfums, maquillage, soins du visage et du corps. Livraison au Bénin. Commandez sur CYA Beauty Empire.">
+  <meta property="og:image" content="{% static 'css/img/1778010800118.png' %}">
+  <meta property="og:url" content="https://www.cyabeautyempire.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYA Beauty Empire">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Google reconnaît le site comme une boutique -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "CYA Beauty Empire",
+    "description": "Boutique de cosmétiques en ligne au Bénin. Parfums, maquillage, soins visage, cheveux et corps.",
+    "url": "https://www.cyabeautyempire.com",
+    "logo": "https://www.cyabeautyempire.com/static/css/img/1778010800118.png",
+    "image": "https://www.cyabeautyempire.com/static/css/img/1778010800118.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cotonou",
+      "addressCountry": "BJ"
+    }
+  }
+  </script>
+
+
+<!-- ========================================= -->
+
+
+
+    
+</head>
+<body style=" background: linear-gradient(
+        135deg,
+        rgba(155, 48, 208, 0.08),
+        #ffffff
+    );">
+        
+
+        
+     
+  
+<style>
+@keyframes navSlideDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.navbar-cya {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(155, 48, 208, 0.15);
+  animation: navSlideDown 0.5s ease both;
+}
+
+.nav-icon-link {
+  transition: transform 0.2s ease, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-icon-link:hover { transform: translateY(-3px); color: #9B30D0 !important; }
+.nav-icon-link:hover i { color: #9B30D0 !important; }
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+.navbar-brand:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.search-wrapper {
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  border: 1.5px solid #e0caf5 !important;
+  border-radius: 999px;
+  padding: 8px 44px 8px 16px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.search-input:focus {
+  border-color: #9B30D0 !important;
+  box-shadow: 0 0 0 3px rgba(155, 48, 208, 0.12) !important;
+  outline: none;
+}
+
+.search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #9B30D0;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+  
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .search-input {
+    font-size: 11px;
+
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100% !important;
+    flex: 1 !important;
+    margin-right: 6px !important;  /* ← petit espace à droite */
+  }
+
+  /* force le parent à ne pas centrer mais à étirer */
+  .d-flex.justify-content-center.flex-grow-1.mx-2 {
+    justify-content: stretch !important;
+    margin-left: 6px !important;
+    margin-right: 0 !important;
+  }
+
+  .search-input {
+    font-size: 11px;
+    padding: 7px 40px 7px 14px;
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand-logo  { height: 48px !important; }
+  .brand-title { font-size: 11px !important; letter-spacing: 1.5px !important; }
+  .brand-sub   { font-size: 8px !important;  letter-spacing: 3px !important; }
+}
+
+
+</style>
+
+
+
+<div class="container-fluid fixed-top navbar-cya " id="main-navbar">
+  <div class="container px-0">
+    <nav class="navbar navbar-light navbar-expand-xl flex-nowrap">
+
+      <!-- LOGO : exactement comme l'original -->
+      <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2 py-2">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+        <div class="d-flex flex-column lh-1">
+          <span class="brand-title"
+                style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#6B1FA0; letter-spacing:2px;">
+            CYA BEAUTY
+          </span>
+          <span class="brand-sub"
+                style="font-family:Georgia,serif; font-size:10px; color:#9B30D0; letter-spacing:5px;">
+            EMPIRE
+          </span>
+        </div>
+      </a>
+
+      <!-- CONTENU DROITE : exactement comme l'original -->
+      <div class="d-flex flex-grow-1 justify-content-between align-items-center flex-nowrap">
+
+        <!-- SEARCH : exactement comme l'original -->
+        <div class="d-flex justify-content-center flex-grow-1 mx-2"  style="visibility: hidden;">
+          <div class="search-wrapper">
+            <input type="text"
+                   class="search-input"
+                   placeholder="Recherchez des produits"
+                   id="search">
+            <button class="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ICÔNES : exactement comme l'original -->
+        <div class="d-flex align-items-center ms-3 flex-shrink-0 gap-5 d-none d-md-flex">
+          <a href="{% url 'panier' %}" class="position-relative nav-icon-link " style="color: #9B30D0;">
+            <i class="bi bi-cart" style="font-size:22px;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ len_panier }}</span>
+          </a>
+          <a href="{% url 'commandes' %}" class="position-relative nav-icon-link text-dark" >
+            <i class="bi bi-file-earmark-text" style="font-size:22px;"></i>
+          </a>
+          <a href="{% url 'user' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-person" style="font-size:30px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</div>
+
+<br>
+<br>
+<br>
+ 
+  <!-- ==============message d'alerte======================== -->
+{% if messages %}
+  {% for message in messages %}
+  <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-body p-4 text-center">
+
+          <!-- Icône success -->
+          {% if message.tags == 'success' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-check-circle text-success fs-4"></i>
+          </div>
+          {% endif %}
+
+          <!-- Icône error -->
+          {% if message.tags == 'error' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-x-circle text-danger fs-4"></i>
+          </div>
+          {% endif %}
+
+          <p class="text-muted small mb-4">{{ message }}</p>
+
+          <button style="background-color:#9B30D0;" 
+                  class="text-white btn rounded-pill px-4" 
+                  data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<!-- ===== CHECKOUT ===== -->
+<section class="py-5 ">
+  <div class="container py-3">
+
+
+
+    <form method="post" action="{% url 'traitmt_confirmation' %}" id="form">
+      {% csrf_token %}
+
+      <div class="row g-4 align-items-start">
+
+        <!-- ===== COLONNE GAUCHE ===== -->
+        <div class="col-12 col-lg-8">
+
+          <!-- BLOC LIVRAISON -->
+          <div class="bg-white rounded-4 p-4 p-md-5 mb-4 border" style="border-color:#f0f0f0 !important;">
+
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <div class="d-flex align-items-center justify-content-center rounded-circle text-white"
+                   style="width:32px;height:32px;background:#9B30D0;;">
+                <i class="fa fa-truck" style="font-size:13px;"></i>
+              </div>
+              <h5 class="fw-bold mb-0" style="font-size:17px;color:#1a1a1a;">Informations de livraison</h5>
+            </div>
+
+            <!-- Nom + Prénom -->
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fa fa-user me-1" style="color:#9B30D0;;font-size:11px;"></i> Nom de famille
+                </label>
+                <input type="text" name="nom" id="nom" class="form-control rounded-3 checkout-input"
+                       placeholder="Ex: Adjovi" style="font-size:13px;padding:10px 14px;" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fa fa-user me-1" style="color:#9B30D0;;font-size:11px;"></i> Prénom
+                </label>
+                <input type="text" name="prenom" id="prenom" class="form-control rounded-3 checkout-input"
+                       placeholder="Ex: Kofi" style="font-size:13px;padding:10px 14px;" required>
+              </div>
+            </div>
+
+            <!-- Email + Téléphone -->
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fa fa-envelope me-1" style="color:#9B30D0;;font-size:11px;"></i> E-mail
+                </label>
+                <input type="email" name="email" id="email" class="form-control rounded-3 checkout-input"
+                       placeholder="votre@email.com" style="font-size:13px;padding:10px 14px;" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fab fa-whatsapp me-1" style="color:#9B30D0;;font-size:11px;"></i> Téléphone / WhatsApp
+                </label>
+                <input type="text" name="phone" id="phone" class="form-control rounded-3 checkout-input"
+                       placeholder="+229 01 96 XX XX XX" style="font-size:13px;padding:10px 14px;" required>
+              </div>
+            </div>
+
+            <!-- Adresse +ville -->
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fa fa-map-marker-alt me-1" style="color:#9B30D0;;font-size:11px;"></i> Adresse de livraison
+                </label>
+                <input type="text" name="adresse" id="adresse" class="form-control rounded-3 checkout-input"
+                       placeholder="Qtre ; rue " style="font-size:13px;padding:10px 14px;" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold" style="font-size:13px;color:#444;">
+                  <i class="fa fa-map me-1" style="color:#9B30D0;;font-size:11px;"></i> Ville
+                </label>
+                <select name="Etat" id="Etat" class="form-select rounded-3 checkout-input"
+                        style="font-size:13px;padding:10px 14px;" required>
+                  <option value="" disabled selected>Choisir votre ville</option>
+                  <option>Cotonou</option>
+                  <option>Ouidath</option>
+                  <option>Porto-Novo</option>
+                  <option>Parakou</option>
+             
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BLOC PAIEMENT -->
+          <div class="bg-white rounded-4 p-4 p-md-5 border" style="border-color:#f0f0f0 !important;">
+
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <div class="d-flex align-items-center justify-content-center rounded-circle text-white"
+                   style="width:32px;height:32px;background:#9B30D0;;">
+                <i class="fa fa-credit-card" style="font-size:13px;"></i>
+              </div>
+              <h5 class="fw-bold mb-0" style="font-size:17px;color:#1a1a1a;">Mode de paiement</h5>
+            </div>
+
+            <div class="row g-3">
+
+              <!-- Option 1 : En ligne -->
+              <div class="col-12 col-md-6">
+                <label for="direct" class="d-block h-100" style="cursor:pointer;">
+                  <input type="radio" name="paiement" id="direct" value="En ligne" class="d-none pay-radio" required>
+                  <div class="pay-card h-100 rounded-4 p-4 border"
+                       style="border-color:#f0f0f0;transition:all 0.2s;">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                           style="width:44px;height:44px;background:#fff0e8;">
+                        <i class="fa fa-mobile-alt" style="color:#9B30D0;;font-size:20px;"></i>
+                      </div>
+                      <div>
+                        <p class="fw-bold mb-1" style="font-size:14px;color:#1a1a1a;">En ligne</p>
+                        <p class="text-muted mb-2" style="font-size:12px;line-height:1.5;">
+                          Paiement instantané via MTN, Moov ou carte bancaire.
+                        </p>
+                        <span class="px-2 py-1 rounded-pill"
+                              style="background:#fff0e8;color:#9B30D0;;font-size:11px;font-weight:600;border:1px solid #ffe4d4;">
+                          <i class="fa fa-star me-1" style="font-size:9px;"></i> Recommandé
+                        </span>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-1 mt-3 pt-3 border-top" style="border-color:#f5f5f5 !important;">
+                      <i class="fa fa-shield-alt" style="color:#3b6d11;font-size:12px;"></i>
+                      <span style="font-size:11px;color:#3b6d11;">Transaction 100% sécurisée</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Option 2 : À la livraison -->
+              <div class="col-12 col-md-6">
+                <label for="livraison" class="d-block h-100" style="cursor:pointer;">
+                  <input type="radio" name="paiement" id="livraison" value="A la livraison" class="d-none pay-radio" required>
+                  <div class="pay-card h-100 rounded-4 p-4 border"
+                       style="border-color:#f0f0f0;transition:all 0.2s;">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                           style="width:44px;height:44px;background:#f0f0f0;">
+                        <i class="fa fa-truck" style="color:#555;font-size:18px;"></i>
+                      </div>
+                      <div>
+                        <p class="fw-bold mb-1" style="font-size:14px;color:#1a1a1a;">Paiement à la livraison</p>
+                        <p class="text-muted mb-2" style="font-size:12px;line-height:1.5;">
+                          Payez en espèces à la réception de votre colis.
+                        </p>
+                      
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-1 mt-3 pt-3 border-top" style="border-color:#f5f5f5 !important;">
+                      <i class="fa fa-info-circle" style="color:#888;font-size:12px;"></i>
+                      <span style="font-size:11px;color:#888;">Disponible selon la zone</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+                   <div class="info-soft" id="info">
+        <i class="fa fa-info-circle"></i>
+        <p>
+          <strong>Info :</strong>
+          Vous allez procéder au paiement de votre commande une fois celle-ci confirmée.
+        </p>
+      </div>
+
+            </div>
+ 
+      <style>
+        .info-soft {
+  background: #f9f0ff;
+  border: 0.5px solid #dbb8f5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.info-soft i {
+  color: #7c23b5;
+  font-size: 16px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.info-soft p {
+  margin: 0;
+  font-size: 12px;
+  color: #5c2d91;
+  line-height: 1.5;
+}
+
+.info-soft strong {
+  font-weight: 500;
+  color: #9B30D0;
+}
+      </style>
+          </div>
+
+        </div>
+        <!-- ===== FIN COLONNE GAUCHE ===== -->
+
+
+        <!-- ===== COLONNE DROITE (RÉCAP) ===== -->
+        <div class="col-12 col-lg-4">
+          <div class="bg-white rounded-4 border" style="border-color:#f0f0f0 !important; position:sticky; top:20px;">
+
+            <!-- En-tête récap -->
+            <div class="px-4 pt-4 pb-3 border-bottom" style="border-color:#f5f5f5 !important;">
+              <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center justify-content-center rounded-circle text-white"
+                     style="width:30px;height:30px;background:#9B30D0;;">
+                  <i class="fa fa-receipt" style="font-size:12px;"></i>
+                </div>
+                <h6 class="fw-bold mb-0" style="font-size:15px;color:#1a1a1a;">Récapitulatif</h6>
+              </div>
+            </div>
+
+            <!-- Articles -->
+            <div class="px-4 py-3" style="max-height:340px;overflow-y:auto;">
+              {% for item in articles %}
+              <div class="d-flex align-items-start gap-3 pb-3 mb-3 border-bottom" style="border-color:#f5f5f5 !important;">
+                <div class="rounded-3 overflow-hidden flex-shrink-0" style="width:56px;height:56px;background:#f8f8f8;">
+                  <img src="{{ item.article.fichier.url }}"
+                       style="width:100%;height:100%;object-fit:cover;"
+                       alt="{{ item.article.Nom }}">
+                </div>
+                <div class="flex-grow-1">
+                  <p class="fw-semibold mb-1 text-truncate" style="font-size:13px;color:#1a1a1a;max-width:160px;">
+                    {{ item.article.Nom }}
+                  </p>
+                  <p class="text-muted mb-1" style="font-size:12px;">Qté : <strong>{{ item.quantite }} X {{item.article.prix}}</strong></p>
+                  <p class="fw-bold mb-0" style="font-size:13px;color:#9B30D0;;">{{ item.total }} FCFA</p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <!-- Totaux -->
+            <div class="px-4 pb-4">
+
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted" style="font-size:13px;">Sous-total</span>
+                <span class="fw-semibold  " style="font-size:13px; font">{{ totals }} FCFA</span>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted" style="font-size:13px;"> Frais de livraison</span>
+                <span class="px-2 py-1 rounded-pill"
+                      style="background:#fff0e8;color:#9B30D0;;font-size:11px;font-weight:600;border:1px solid #ffe4d4;">
+                  Gratuit
+                </span>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center py-3 px-3 rounded-3 mb-4"
+                   style="background:#fff8f5;border:1.5px solid #ffe4d4;">
+                <span class="fw-bold " style="font-size:15px;color:#1a1a1a;  ">Total</span>
+                <span class="fw-bold" style="font-size:20px;color:#9B30D0;;;">
+                  {{ totals }} <small style="font-size:12px;;">FCFA</small>
+                </span>
+              </div>
+
+              <input type="hidden" name="prix total" value="{{ totals }}">
+
+              <button type="submit"
+                      class="btn w-100 py-3 text-white fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2"
+                      style="background:#9B30D0;;border:none;font-size:15px;transition:background 0.2s;"
+                      onmouseover="this.style.background='#9B30D0'"
+                      onmouseout="this.style.background='#9B30D0;'">
+                <i class="fa fa-lock" style="font-size:14px;"></i>
+                Confirmer la commande
+              </button>
+
+              <p class="text-center text-muted mt-3 mb-0" style="font-size:11px;">
+                <i class="fa fa-shield-alt me-1" style="color:#3b6d11;"></i>
+                Paiement 100% sécurisé · Données protégées
+              </p>
+
+            </div>
+          </div>
+        </div>
+        <!-- ===== FIN COLONNE DROITE ===== -->
+
+      </div>
+    </form>
+
+  </div>
+</section>
+<!-- ===== FIN CHECKOUT ===== -->
+
+
+<style>
+  /* Inputs focus */
+  .checkout-input:focus {
+    border-color: #9B30D0; !important;
+    box-shadow: 0 0 0 3px rgba(232,93,4,0.12) !important;
+  }
+  .checkout-input {
+    border-color: #e8e8e8;
+    transition: border-color 0.2s;
+  }
+
+  /* Cartes paiement sélection */
+  .pay-radio:checked + .pay-card {
+    border-color: #9B30D0; !important;
+    border-width: 2px !important;
+    background: #fff8f5;
+  }
+  .pay-card:hover {
+    border-color: #9B30D0; !important;
+    background: #fff8f5;
+  }
+
+  /* Scrollbar récap */
+  .px-4::-webkit-scrollbar { width: 4px; }
+  .px-4::-webkit-scrollbar-track { background: #f8f8f8; }
+  .px-4::-webkit-scrollbar-thumb { background: #9B30D0;; border-radius: 4px; }
+</style>
+
+
+<!-- ==================nabvbarmobile========================== -->
+<style>
+.bottom-nav {
+  background: #ffffff;
+  box-shadow: 0 -4px 20px rgba(155, 48, 208, 0.12);
+  padding: 8px 0;
+  animation: slideUp 0.4s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+  color: #aaa;
+  transition: color 0.2s, transform 0.2s;
+  padding: 4px 0;
+  position: relative;
+  gap: 3px;
+}
+
+.bottom-nav-link i {
+  font-size: 22px;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), color 0.2s;
+}
+
+.bottom-nav-link small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.bottom-nav-link:hover,
+.bottom-nav-link.active {
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active i {
+  transform: translateY(-3px) scale(1.15);
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: #9B30D0;
+  border-radius: 999px;
+}
+
+.bottom-nav-link:hover i {
+  transform: translateY(-3px) scale(1.1);
+}
+
+
+.bnav-badge {
+  position: absolute;
+  top: 0px;
+  right: calc(50% - 22px);
+  background: #e53935;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+}
+
+
+@media (max-width: 768px){
+    body{
+        padding-bottom:75px !important;    
+    }
+}
+</style>
+
+<nav class="navbar fixed-bottom bottom-nav d-md-none">
+  <div class="container-fluid d-flex flex-nowrap justify-content-between px-2">
+
+    <a href="{% url 'index' %}" class="bottom-nav-link ">
+      <i class="bi bi-house"></i>
+      <small>Accueil</small>
+    </a>
+
+    <a href="{% url 'commandes' %}" class="bottom-nav-link">
+      <i class="bi bi-file-earmark-text"></i>
+      <small>Commandes</small>
+    </a>
+
+    <a href="{% url 'panier' %}" class="bottom-nav-link  active">
+      <i class="bi bi-cart"></i>
+      {% if len_panier %}
+      <span class="bnav-badge">{{ len_panier }}</span>
+      {% endif %}
+      <small>Panier</small>
+    </a>
+
+    <a href="{% url 'user' %}" class="bottom-nav-link  ">
+      <i class="bi bi-person"></i>
+      <small>Compte</small>
+    </a>
+
+  </div>
+</nav>
+
+
+
+<!-- !-- ===== FOOTER ===== --> 
+<footer style="background:#2b0e33; color:white;">
+
+  <!-- Bande supérieure -->
+  <div style="border-bottom: 1px solid #2a2a2a;">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+
+        <!-- Logo -->
+        <div class="col-12 col-md-4">
+     <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2 py-2">
+  <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+       alt="CYA Beauty Empire"
+       class="brand-logo"
+       style="height:70px; width:auto; background:white; border-radius:8px; padding:4px;">
+  <div class="d-flex flex-column lh-1">
+    <span class="brand-title"
+          style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#fff; letter-spacing:2px;">
+      CYA BEAUTY
+    </span>
+    <span class="brand-sub"
+          style="font-family:Georgia,serif; font-size:10px; color:rgba(255,255,255,0.75); letter-spacing:5px;">
+      EMPIRE
+    </span>
+  </div>
+</a>
+          <p class="mb-0 mt-1" style="font-size:12px; color:#666;">Qualité garantie · Livraison rapide</p>
+        </div>
+
+        <!-- Slogan centre -->
+        <div class="col-12 col-md-4 text-md-center d-none d-md-block">
+          <span class="px-3 py-1 rounded-pill" style="background:#1a1a1a; font-size:12px; color:#888; border:1px solid #2a2a2a;">
+            <i class="fa fa-shield-alt me-1" style="color:#9B30D0;"></i> Achat sécurisé & garanti
+          </span>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="col-12 col-md-4 d-flex gap-2 justify-content-md-end">
+          <a href="https://www.facebook.com/share/1FVfi6bEWS/" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-facebook-f" style="font-size:13px;"></i>
+          </a>
+   
+          <a href="https://wa.me/2290155846232" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-whatsapp" style="font-size:13px;"></i>
+          </a>
+          <a href="https://www.tiktok.com/@cyabeautyempire?_r=1&_t=ZN-96DDmueyIdy" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-tiktok" style="font-size:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Corps principal -->
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Colonne 1 : À propos -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>À propos
+        </h6>
+        <p style="font-size:13px; line-height:1.8; color:#777;">
+          Votre boutique en ligne de confiance au Bénin. Nous proposons des produits de qualité avec une livraison rapide.
+        </p>
+        <div class="d-flex align-items-center gap-2 mt-3 p-2 rounded-3" style="background:#1a1a1a; border:1px solid #2a2a2a;">
+          <i class="fa fa-star" style="color:#9B30D0; font-size:13px;"></i>
+          <div>
+            <p class="mb-0 text-white" style="font-size:12px; font-weight:600;">4.8 / 5 — Excellent</p>
+            <p class="mb-0" style="font-size:11px; color:#666;">Basé sur 1 240+ avis clients</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne 2 : Infos boutique -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Infos boutique
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="#about" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> À propos de nous
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#contact" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Contactez-nous
+            </a>
+          </li>
+   
+
+
+   
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Mon compte -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Mon compte
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="{% url 'user' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon profil
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'commandes' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mes commandes
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'panier' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon panier
+            </a>
+          </li>
+
+          </li>
+   
+          <li>
+
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne 4 : Contact + paiement -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Contact
+        </h6>
+        <ul class="list-unstyled mb-4" style="font-size:13px;">
+          <li class="d-flex align-items-start gap-2 mb-3">
+            <i class="fa fa-map-marker-alt mt-1 flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <span style="color:#777;"> Cotonou<br>Bénin, Afrique de l'Ouest</span>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fa fa-envelope flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <a href="mailto:Beautyempireskin9@gmail.com" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              Beautyempireskin9@gmail.com
+            </a>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fab fa-whatsapp flex-shrink-0" style="color:#9B30D0; font-size:14px;"></i>
+            <a href="https://wa.me/2290155846232" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              +229 0155846232
+            </a>
+          </li>
+    
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Barre de copyright -->
+<div style="border-top:1px solid #1e1e1e; background:#0d0d0d;">
+  <div class="container py-3">
+    <div class="row align-items-center g-2">
+
+      <!-- Copyright -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          &copy; {% now "Y" %} Cya Beauty Empire. Tous droits réservés.
+        </p>
+      </div>
+
+      <!-- Liens légaux -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          <a href="{% url 'confidentialite' %}" class="text-decoration-none" style="color:#a3a2a2;">Politique de confidentialité</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'mentions-legales' %}" class="text-decoration-none" style="color:#a3a2a2;">Mentions légales</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'cgv' %}" class="text-decoration-none" style="color:#a3a2a2;">Conditions générales de vente</a>
+        </p>
+      </div>
+
+      <!-- Développeur -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          Conception et développement par 
+          <a href="https://sergiodev-portfolio.vercel.app/" class="text-decoration-none" style="color:#9B30D0;">DigiTech</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</footer>
+ 
+
+
+  
+        <!-- Copyright End -->
+
+
+
+        <!-- Back to Top -->
+           
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+
+    
+
+    </body>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var myModal = new bootstrap.Modal(document.getElementById('alertModal'));
+    myModal.show();
+  });
+</script>
+<script>
+
+
+  const direct = document.getElementById('direct');
+
+  const livraison = document.getElementById('livraison');
+const info = document.getElementById('info');
+info.style.display = "none"; // Masquer l'info par défaut
+
+direct.addEventListener("change", function () {
+  info.style.display = "block";
+});
+
+livraison.addEventListener("change", function () {
+  info.style.display = "none";
+});
+
+const nom = document.getElementById('nom');
+const prenom = document.getElementById('prenom');
+const email = document.getElementById('email');
+const phone = document.getElementById('phone');
+const adresse = document.getElementById('adresse');
+const Etat = document.getElementById('Etat');
+const submitBtn = document.querySelector('button[type="submit"]');
+
+nom.addEventListener('input', function() {
+  nom_value=nom.value.trim();
+  if(/^[A-Za-z\s-]+$/.test(nom_value)){
+    nom.style.borderColor = 'green';
+  }
+  else{
+    nom.style.borderColor = 'red';
+  }
+
+});
+prenom.addEventListener('input', function() {
+  prenom_value=prenom.value.trim();
+  if(/^[A-Za-z\s-]+$/.test(prenom_value)){
+    prenom.style.borderColor = 'green';
+  }
+  else{
+    prenom.style.borderColor = 'red';
+  }
+
+});
+email.addEventListener('input', function() {
+  email_value=email.value.trim();
+  if(/^[^\s@]+@gmail\.com$/.test(email_value)){
+    email.style.borderColor = 'green';
+  }
+  else{
+    email.style.borderColor = 'red';
+  }
+
+});
+phone.addEventListener('input', function() {
+  phone_value=phone.value.trim();
+  if(/^01\d{8}$/.test(phone_value)){
+    phone.style.borderColor = 'green';
+  }
+  else{
+    phone.style.borderColor = 'red';
+  }
+
+});
+
+adresse.addEventListener('input', function() {
+  adresse_value=adresse.value.trim();
+  if(adresse_value === ""){
+    adresse.style.borderColor = 'red';
+  }
+  else{
+    adresse.style.borderColor = 'green';
+  }
+
+});
+
+Etat.addEventListener('change', function() {
+  if(Etat.value){
+    Etat.style.borderColor = 'green';
+  }
+  else{
+    Etat.style.borderColor = 'red';
+  }
+
+});
+
+submitBtn.addEventListener('click', function(event) {
+  if(!/^[A-Za-z\s-]+$/.test(nom.value.trim()) ||
+     !/^[A-Za-z\s-]+$/.test(prenom.value.trim()) ||
+     !/^[^\s@]+@gmail\.com$/.test(email.value.trim()) ||
+     !/^01\d{8}$/.test(phone.value.trim()) ||
+     adresse.value.trim()==="" ||
+     !Etat.value){
+    event.preventDefault(); // Empêche la soumission du formulaire
+   
+  }
+});
+
+
+</script>

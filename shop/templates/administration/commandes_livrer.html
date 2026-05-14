@@ -1,0 +1,597 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Commandes en confirmees</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="{% static 'css_admin/admin.css'%}">
+  <style>
+    @media (max-width: 768px) {
+      .main {
+        margin-left: 0 !important;
+        padding-top: 60px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .toggle-bar { width: 100%; }
+      .toggle-btn { flex: 1; justify-content: center; padding: 8px 6px; font-size: 13px; }
+      .cmd-top { flex-wrap: wrap; gap: 8px; }
+    }
+    #sidebarOffcanvas .nav-link {
+      color: #444; font-size: 14px; padding: 10px 20px;
+      border-radius: 0; display: flex; align-items: center; gap: 10px;
+    }
+    #sidebarOffcanvas .nav-link:hover,
+    #sidebarOffcanvas .nav-link.active {
+      background: #fff3ec; color: #6b1fa0; font-weight: 500;
+      border-right: 3px solid #6b1fa0;
+    }
+    #sidebarOffcanvas .nav-link i { font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- BOUTON HAMBURGER (mobile only) -->
+<button class="btn d-md-none position-fixed bg-white border rounded-3 shadow-sm"
+        style="top:12px;left:12px;width:42px;height:42px;z-index:1050;"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+  <i class="bi bi-list fs-5"></i>
+</button>
+
+<!-- SIDEBAR DESKTOP -->
+<aside class="sidebar d-none d-md-block shadow-lg">
+   <div class="brand d-flex align-items-center justify-content-center  border-bottom">
+     <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+           
+
+ 
+        
+  </div>
+  <nav class="mt-3">
+    <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+    <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+    <a href="{% url 'commandes-attente' %}" class="nav-link "><i class="bi bi-hourglass-split"></i> En attente</a>
+    <a href="{% url 'commandes-confirmees' %}" class="nav-link "><i class="bi bi-check-circle"></i> Confirmées</a>
+    
+      <a href="{% url 'commandes-livrees' %}" class="nav-link active"><i class="bi bi-truck"></i> Livrées</a>
+        <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+
+      
+        <a href="{% url 'liste-users' %}" class="nav-link"><i class="bi bi-people"></i>Clients</a>
+    <a href="{% url 'liste-articles' %}" class="nav-link"><i class="bi bi-bag"></i> Articles</a>
+     <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+      <a href="{% url 'parametres' %}" class="nav-link"><i class="bi bi-gear"></i> Paramètres</a>
+  </nav>
+</aside>
+
+<!-- SIDEBAR MOBILE (offcanvas) -->
+<div class="offcanvas offcanvas-start d-md-none shadow-lg" tabindex="-1" id="sidebarOffcanvas" style="width:220px;">
+  <div class="offcanvas-header border-bottom py-3">
+
+        <div class="w-100 text-center">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="CYA Beauty Empire"
+             class="img-fluid"
+             style="height:70px; width:auto;">
+    </div>
+  
+
+  
+   
+  </div>
+  <div class="offcanvas-body p-0">
+    <nav class="mt-2">
+      <a href="{% url 'dashboard' %}" class="nav-link"><i class="bi bi-grid-1x2"></i> Tableau de bord</a>
+      <a href="{% url 'ajouter-article' %}" class="nav-link"><i class="bi bi-plus-square"></i> Ajouter article</a>
+      <a href="{% url 'commandes-attente' %}" class="nav-link "><i class="bi bi-hourglass-split"></i> En attente</a>
+      <a href="{% url 'commandes-confirmees' %}" class="nav-link "><i class="bi bi-check-circle"></i> Confirmées</a>
+      <a href="{% url 'commandes-livrees' %}" class="nav-link active"><i class="bi bi-truck"></i> Livrées</a>
+        <a href="{% url 'commandes-annulees' %}" class="nav-link"><i class="bi bi-x-circle"></i> Annulées</a>
+          <a href="{% url 'liste-users' %}" class="nav-link "><i class="bi bi-people"></i>Clients</a>
+          <a href="{% url 'liste-articles' %}" class="nav-link"><i class="bi bi-bag"></i> Articles</a>
+          <a href="{% url 'index' %}" class="nav-link"><i class="bi bi-globe"></i> Voir le site</a>
+          <a href="{% url 'parametres' %}" class="nav-link"><i class="bi bi-gear"></i> Paramètres</a>
+    </nav>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <h5>Commandes livrées</h5>
+
+    </div>
+      <span class="badge rounded-pill  text-light border px-3 py-2" style="background-color:#6b1fa0;">{{total  }}</span>
+  </div>
+  
+
+  <!-- Toggle -->
+    <h6>Type de paiement</h6>
+  <div class="toggle-bar">
+    <button class="toggle-btn active" id="btn-mobile" onclick="showTab('mobile')">
+      <i class="bi bi-phone"></i> En ligne
+      <span class="badge-count">{{ cmd2|length}}</span>
+    </button>
+    <button class="toggle-btn" id="btn-livraison" onclick="showTab('livraison')">
+      <i class="bi bi-cash-coin"></i> À la livraison
+      <span class="badge-count">{{ cmd1|length}}</span>
+    </button>
+  </div>
+
+<!-- ====================================PAIEMENT EN LINGNE=========================================================== -->
+  <!-- TAB : En ligne -->
+  <div id="tab-mobile">
+    {% for c in cmd2 %}
+    <div class="cmd-card">
+
+            
+<div class="p-3 border-bottom bg-light position-relative d-flex align-items-center" style="min-height:64px;">
+
+  <!-- DESKTOP : layout horizontal existant (inchangé) -->
+  <div class="d-none d-md-flex align-items-center w-100">
+
+    <!-- Gauche -->
+    <div class="flex-shrink-0">
+      <div class="fw-semibold small" style="color: #6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+      <div class="text-muted small">{{ c.date_shop|date:"d F Y" }}</div>
+    </div>
+
+
+    {% if c.type_paiement == 'En ligne' %}
+    <div class="position-absolute start-50 translate-middle-x d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
+             style="width:28px;height:28px;background:#6b1fa0;font-size:12px;">1</div>
+        <span style="font-size:13px;font-weight:600;color:#6b1fa0;">Attente</span>
+      </div>
+      <div style="width:30px;height:2px;border-radius:2px;background:{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:28px;height:28px;font-size:12px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">2</div>
+        <span style="font-size:13px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0;{% else %}color:#aaa;{% endif %}">Confirmer</span>
+      </div>
+      <div style="width:30px;height:2px;border-radius:2px;background:{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:28px;height:28px;font-size:12px;{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">3</div>
+        <span style="font-size:13px;{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0;{% else %}color:#aaa;{% endif %}">Payer</span>
+      </div>
+      <div style="width:30px;height:2px;border-radius:2px;background:{% if c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:28px;height:28px;font-size:12px;{% if c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">4</div>
+        <span style="font-size:13px;{% if c.statut_shop == 'LIVRER' %}color:#6b1fa0;{% else %}color:#aaa;{% endif %}">Livré</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Badge -->
+    <span class="ms-auto flex-shrink-0 badge
+      {% if c.statut_shop == 'ATTENTE' %}bg-warning-subtle text-warning
+      {% elif c.statut_shop == 'CONFIRMER' %}bg-success-subtle text-success
+      {% elif c.statut_shop == 'ANNULER' %}bg-danger-subtle text-danger
+      {% elif c.statut_shop == 'LIVRER' %}bg-primary-subtle text-primary
+      {% else %}bg-secondary{% endif %}">
+      {{ c.statut_shop }}
+    </span>
+
+  </div>
+
+
+  <!-- MOBILE : layout en colonne -->
+  <div class="d-flex d-md-none flex-column w-100 gap-2">
+
+    <!-- Ligne 1 : ID + Badge -->
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <div class="fw-semibold small" style="color: #6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+        <div class="text-muted small">{{ c.date_shop|date:"d F Y" }}</div>
+      </div>
+      <span class="badge
+        {% if c.statut_shop == 'ATTENTE' %}bg-warning-subtle text-warning
+        {% elif c.statut_shop == 'CONFIRMER' %}bg-success-subtle text-success
+        {% elif c.statut_shop == 'ANNULER' %}bg-danger-subtle text-danger
+        {% elif c.statut_shop == 'LIVRER' %}bg-primary-subtle text-primary
+        {% else %}bg-secondary{% endif %}">
+        {{ c.statut_shop }}
+      </span>
+    </div>
+
+
+
+    {% if c.type_paiement == 'En ligne' %}
+    <div class="d-flex align-items-center gap-1">
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
+             style="width:24px;height:24px;background:#6b1fa0;font-size:11px;flex-shrink:0;">1</div>
+        <span style="font-size:11px;font-weight:600;color:#6b1fa0;">Attente</span>
+      </div>
+      <div style="flex:1;height:2px;border-radius:2px;background:{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:24px;height:24px;font-size:11px;flex-shrink:0;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">2</div>
+        <span style="font-size:11px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0{% else %}color:#aaa{% endif %}">Confirmer</span>
+      </div>
+      <div style="flex:1;height:2px;border-radius:2px;background:{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:24px;height:24px;font-size:11px;flex-shrink:0;{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">3</div>
+        <span style="font-size:11px;{% if c.statut_shop == 'PAYER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0{% else %}color:#aaa{% endif %}">Payer</span>
+      </div>
+      <div style="flex:1;height:2px;border-radius:2px;background:{% if c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:24px;height:24px;font-size:11px;flex-shrink:0;{% if c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">4</div>
+        <span style="font-size:11px;{% if c.statut_shop == 'LIVRER' %}color:#6b1fa0{% else %}color:#aaa{% endif %}">Livré</span>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+      <div class="cmd-body">
+        <div class="row g-2 mb-3">
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Articles</div><div class="val">{{ c.len_articles }}</div></div></div>
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Total</div><div class="val">{{ c.prix_total_shop }} Fcfa</div></div></div>
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Adresse</div><div class="val" style="font-size:12px;">{{ c.Adresse_shop }}</div></div></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 border-top pt-3">
+              <div>
+            <div class="small text-muted"><i class="bi bi-credit-card me-1"></i>Paiement</div>
+            <div class="fw-semibold small">{{ c.type_paiement }}</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modal{{ c.id }}">Détails</button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+          
+
+    <!-- Modal En ligne -->
+    <div class="modal fade" id="modal{{ c.id }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+          <div class="modal-header border-0 py-3 px-4" style="background:#fff7f3;border-bottom:0.5px solid #fce0d0 !important; justify-content:space-between">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:#6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+              <div class="text-muted" style="font-size:12px;">{{ c.date_shop|date:"d F Y" }}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+         
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Produits</p>
+            {% for p in c.commandes_eff.all %}
+            <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+              <img src="{{ p.article_shop.fichier.url }}" class="rounded" style="width:60px;height:60px;object-fit:cover;" alt="Produit">
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="fw-medium text-truncate" style="font-size:13px;">{{ p.article_shop.Nom }}</div>
+                <div class="text-muted" style="font-size:12px;">Qté : {{ p.quantity_shop }}</div>
+                <div class="text-muted" style="font-size:12px;">Pu : {{  p.prix_unitaire }} Fcfa</div>
+              </div>
+              <div class="fw-medium text-nowrap" style="font-size:13px; color:#6b1fa0">{{ p.prix_total_article }} Fcfa</div>
+            </div>
+                        {% empty %}
+        <p class="text-muted">les produits de cette commandes  ne sont  plus disponible</p>
+        {% endfor %}
+            <div class="mt-3 pt-3 border-top">
+              <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Récapitulatif</p>
+              <div class="d-flex justify-content-between py-1 border-bottom" style="font-size:13px;">
+                <span class="text-muted">Paiement</span><span>{{ c.type_paiement }}</span>
+              </div>
+              <div class="d-flex justify-content-between pt-2 fw-medium" style="font-size:15px;">
+                <span>Total</span><span style="color:#6b1fa0;">{{ c.prix_total_shop }} Fcfa</span>
+              </div>
+            </div>
+            <div class="mt-3">
+              <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Adresse de livraison</p>
+              <div class="rounded-3 p-3" style="background:#f9f9f9;border:0.5px solid #eee;font-size:13px;">
+                           <p><strong>Nom complet :</strong><br>
+              {{ c.nom_shop }} {{ c.prenom_shop }}</p>
+
+            <p><strong>Département :</strong><br>
+              {{ c.Departement_shop }}</p>
+
+            <p><strong>Adresse :</strong><br>
+              {{ c.Adresse_shop }}</p>
+
+            <p><strong>Email :</strong><br>
+              {{ c.mail_shop }}</p>
+
+            <p><strong>Téléphone :</strong><br>
+              {{ c.telephone_shop }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% empty %}
+    <div class="text-center py-4">
+  
+  <div class="mb-3" style="width:60px;height:60px;background:#f1f5f9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+    <i class="bi bi-inbox text-secondary fs-3"></i>
+  </div>
+
+  <h5 class="fw-semibold mb-1">Aucune commande disponible</h5>
+
+
+</div>
+    {% endfor %}
+  </div>
+
+<!-- ====================================PAIEMENT A LA LIVRAISON============================================================ -->
+  <!-- TAB : À la livraison -->
+  <div id="tab-livraison" style="display:none;">
+    {% for c in cmd1 %}
+    <div class="cmd-card">
+
+
+      
+<div class="p-3 border-bottom bg-light position-relative d-flex align-items-center" style="min-height:64px;">
+
+  <!-- DESKTOP : layout horizontal existant (inchangé) -->
+  <div class="d-none d-md-flex align-items-center w-100">
+
+    <!-- Gauche -->
+    <div class="flex-shrink-0">
+      <div class="fw-semibold small" style="color: #6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+      <div class="text-muted small">{{ c.date_shop|date:"d F Y" }}</div>
+    </div>
+
+    <!-- Étapes centrées -->
+    {% if c.type_paiement == 'A la livraison' %}
+    <div class="position-absolute start-50 translate-middle-x d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
+             style="width:28px;height:28px;background:#6b1fa0;font-size:12px;">1</div>
+        <span style="font-size:13px;font-weight:600;color:#6b1fa0;">Attente</span>
+      </div>
+      <div style="width:30px;height:2px;border-radius:2px;background:{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:28px;height:28px;font-size:12px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">2</div>
+        <span style="font-size:13px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0;{% else %}color:#aaa;{% endif %}">Confirmer</span>
+      </div>
+      <div style="width:30px;height:2px;border-radius:2px;background:{% if c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:28px;height:28px;font-size:12px;{% if c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">3</div>
+        <span style="font-size:13px;{% if c.statut_shop == 'LIVRER' %}color:#6b1fa0;{% else %}color:#aaa;{% endif %}">Livré</span>
+      </div>
+    </div>
+    {% endif %}
+
+
+    <!-- Badge -->
+    <span class="ms-auto flex-shrink-0 badge
+      {% if c.statut_shop == 'ATTENTE' %}bg-warning-subtle text-warning
+      {% elif c.statut_shop == 'CONFIRMER' %}bg-success-subtle text-success
+      {% elif c.statut_shop == 'ANNULER' %}bg-danger-subtle text-danger
+      {% elif c.statut_shop == 'LIVRER' %}bg-primary-subtle text-primary
+      {% else %}bg-secondary{% endif %}">
+      {{ c.statut_shop }}
+    </span>
+
+  </div>
+
+
+  <!-- MOBILE : layout en colonne -->
+  <div class="d-flex d-md-none flex-column w-100 gap-2">
+
+    <!-- Ligne 1 : ID + Badge -->
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <div class="fw-semibold small" style="color: #6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+        <div class="text-muted small">{{ c.date_shop|date:"d F Y" }}</div>
+      </div>
+      <span class="badge
+        {% if c.statut_shop == 'ATTENTE' %}bg-warning-subtle text-warning
+        {% elif c.statut_shop == 'CONFIRMER' %}bg-success-subtle text-success
+        {% elif c.statut_shop == 'ANNULER' %}bg-danger-subtle text-danger
+        {% elif c.statut_shop == 'LIVRER' %}bg-primary-subtle text-primary
+        {% else %}bg-secondary{% endif %}">
+        {{ c.statut_shop }}
+      </span>
+    </div>
+
+    <!-- Ligne 2 : Étapes -->
+    {% if c.type_paiement == 'A la livraison' %}
+    <div class="d-flex align-items-center gap-1">
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
+             style="width:24px;height:24px;background:#6b1fa0;font-size:11px;flex-shrink:0;">1</div>
+        <span style="font-size:11px;font-weight:600;color:#6b1fa0;">Attente</span>
+      </div>
+      <div style="flex:1;height:2px;border-radius:2px;background:{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:24px;height:24px;font-size:11px;flex-shrink:0;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">2</div>
+        <span style="font-size:11px;{% if c.statut_shop == 'CONFIRMER' or c.statut_shop == 'LIVRER' %}color:#6b1fa0{% else %}color:#aaa{% endif %}">Confirmer</span>
+      </div>
+      <div style="flex:1;height:2px;border-radius:2px;background:{% if c.statut_shop == 'LIVRER' %}#6b1fa0{% else %}#e0e0e0{% endif %};"></div>
+      <div class="d-flex align-items-center gap-1">
+        <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+             style="width:24px;height:24px;font-size:11px;flex-shrink:0;{% if c.statut_shop == 'LIVRER' %}background:#6b1fa0;color:white{% else %}background:#f0f0f0;color:#aaa{% endif %}">3</div>
+        <span style="font-size:11px;{% if c.statut_shop == 'LIVRER' %}color:#6b1fa0{% else %}color:#aaa{% endif %}">Livré</span>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+
+
+
+
+
+      <div class="cmd-body">
+        <div class="row g-2 mb-3">
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Articles</div><div class="val">{{ c.len_articles }}</div></div></div>
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Total</div><div class="val">{{ c.prix_total_shop }} Fcfa</div></div></div>
+          <div class="col-4"><div class="stat-mini"><div class="lbl">Adresse</div><div class="val" style="font-size:12px;">{{ c.Adresse_shop }}</div></div></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 border-top pt-3">
+          <div>
+            <div class="small text-muted"><i class="bi bi-credit-card me-1"></i>Paiement</div>
+            <div class="fw-semibold small">{{ c.type_paiement }}</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalliv{{ c.id }}">Détails</button>
+          
+            <form action="{% url 'commandes-confirmees' %}?tab=livraison" method="post">
+              <input type="hidden" name="active_tab" value="livraison">
+                      {% csrf_token %}
+                      <input type="hidden" name="cmd_id" value="{{c.id}}">
+
+            <button  type="submit" class="btn btn-sm  btn-outline-success rounded-pill px-3 ">Livrer</button>
+            </form>
+    
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+      
+
+    <!-- Modal À la livraison -->
+    <div class="modal fade" id="modalliv{{ c.id }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+          <div class="modal-header border-0 py-3 px-4" style="background:#fff7f3;border-bottom:0.5px solid #fce0d0 !important;justify-content:space-between;">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:#6b1fa0;">#CMD-{{ c.uuid.hex|slice:":4"|upper }}</div>
+              <div class="text-muted" style="font-size:12px;">{{ c.date_shop|date:"d F Y" }}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+      
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Produits</p>
+            <!-- RECUPERATION DES DETAIL DE LA COMMANDES -->
+            {% for p in c.commandes_eff.all %}
+            <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+              <img src="{{ p.article_shop.fichier.url }}" class="rounded" style="width:60px;height:60px;object-fit:cover;" alt="Produit">
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="fw-medium text-truncate" style="font-size:13px;">{{ p.article_shop.Nom }}</div>
+                <div class="text-muted" style="font-size:12px;">Qté : {{ p.quantity_shop }}</div>
+                <div class="text-muted" style="font-size:12px;">Pu : {{ p.prix_unitaire }} Fcfa</div>
+              </div>
+              <div class="fw-medium text-nowrap" style="font-size:13px; color:#6b1fa0">{{p.prix_total_article  }} Fcfa</div>
+            </div>
+                        {% empty %}
+        <p class="text-muted">les produits de cette commandes  ne sont  plus disponible</p>
+        {% endfor %}
+            <div class="mt-3 pt-3 border-top">
+              <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Récapitulatif</p>
+              <div class="d-flex justify-content-between py-1 border-bottom" style="font-size:13px;">
+                <span class="text-muted">Paiement</span><span>{{ c.type_paiement }}</span>
+              </div>
+              <div class="d-flex justify-content-between pt-2 fw-medium" style="font-size:15px;">
+                <span>Total</span><span style="color:#6b1fa0;">{{ c.prix_total_shop }} Fcfa</span>
+              </div>
+            </div>
+            <div class="mt-3">
+              <p class="text-uppercase text-muted mb-2" style="font-size:11px;letter-spacing:.05em;">Informations de livraison</p>
+              <div class="rounded-3 p-3" style="background:#f9f9f9;border:0.5px solid #eee;font-size:13px;">
+                    <p><strong>Nom complet :</strong><br>
+              {{ c.nom_shop }} {{ c.prenom_shop }}</p>
+
+            <p><strong>Département :</strong><br>
+              {{ c.Departement_shop }}</p>
+
+            <p><strong>Adresse :</strong><br>
+              {{ c.Adresse_shop }}</p>
+
+            <p><strong>Email :</strong><br>
+              {{ c.mail_shop }}</p>
+
+            <p><strong>Téléphone :</strong><br>
+              {{ c.telephone_shop }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%empty%}
+        <div class="text-center py-4">
+  
+  <div class="mb-3" style="width:60px;height:60px;background:#f1f5f9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+    <i class="bi bi-inbox text-secondary fs-3"></i>
+  </div>
+
+  <h5 class="fw-semibold mb-1">Aucune commande disponible</h5>
+
+
+</div>
+    {% endfor %}
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function showTab(tab) {
+    document.getElementById('tab-mobile').style.display = tab === 'mobile' ? 'block' : 'none';
+    document.getElementById('tab-livraison').style.display = tab === 'livraison' ? 'block' : 'none';
+    document.getElementById('btn-mobile').classList.toggle('active', tab === 'mobile');
+    document.getElementById('btn-livraison').classList.toggle('active', tab === 'livraison');
+
+    // Mettre à jour l'URL sans recharger
+    const url = new URL(window.location);
+    url.searchParams.set('tab', tab);
+    window.history.replaceState({}, '', url);
+  }
+
+  // Au chargement, lire le tab depuis l'URL
+  document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab') || 'mobile';
+    showTab(tab);
+  });
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var myModal = new bootstrap.Modal(document.getElementById('alertModal'));
+    myModal.show();
+  });
+</script>
+
+
+
+</body>
+</html>

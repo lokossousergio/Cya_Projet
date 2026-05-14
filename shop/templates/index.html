@@ -1,0 +1,2152 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+    
+
+    <head>
+        <meta charset="utf-8">
+        <title>Acceuil Cya beauty Empire</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet"> 
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+          <link rel="icon" type="image/png" href="{% static 'css/img/1778010800118.png' %}">
+
+        <!-- Libraries Stylesheet -->
+        <link href="{% static 'lib/lightbox/css/lightbox.min.css'%}" rel="stylesheet">
+        <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css'%}" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+       
+       <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+      <link rel="stylesheet" href="{% static 'css/style.css'%}">
+  
+    
+
+
+<!-- =====================SEO======================================== --> 
+
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Titre + Description (ce que Google affiche) -->
+  <title>CYA Beauty Empire — Cosmétiques & Beauté en ligne au Bénin</title>
+  <meta name="description" content="CYA Beauty Empire, votre boutique de cosmétiques en ligne au Bénin. Parfums, maquillage, soins du visage, soins des cheveux et du corps. Commandez et faites-vous livrer.">
+  <meta name="keywords" content="CYA Beauty Empire, cosmétiques Bénin, beauté en ligne, parfums Bénin, maquillage, soins visage, soins cheveux, soins corps, boutique beauté Cotonou">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="CYA Beauty Empire">
+  <link rel="canonical" href="https://www.cyabeautyempire.com/">
+
+  <!-- Icône dans l'onglet + Google -->
+  <link rel="icon" type="image/png" href="{% static 'css/img/1778010800118.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'css/img/1778010800118.png' %}">
+  <meta name="theme-color" content="#6b1fa0">
+
+  <!-- Aperçu WhatsApp / Facebook -->
+  <meta property="og:title" content="CYA Beauty Empire — Cosmétiques & Beauté en ligne au Bénin">
+  <meta property="og:description" content="Parfums, maquillage, soins du visage et du corps. Livraison au Bénin. Commandez sur CYA Beauty Empire.">
+  <meta property="og:image" content="{% static 'css/img/1778010800118.png' %}">
+  <meta property="og:url" content="https://www.cyabeautyempire.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CYA Beauty Empire">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Google reconnaît le site comme une boutique -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "CYA Beauty Empire",
+    "description": "Boutique de cosmétiques en ligne au Bénin. Parfums, maquillage, soins visage, cheveux et corps.",
+    "url": "https://www.cyabeautyempire.com",
+    "logo": "https://www.cyabeautyempire.com/static/css/img/1778010800118.png",
+    "image": "https://www.cyabeautyempire.com/static/css/img/1778010800118.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cotonou",
+      "addressCountry": "BJ"
+    }
+  }
+  </script>
+
+
+<!-- ========================================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </head>
+
+    <body style=" background: linear-gradient(
+        135deg,
+        rgba(155, 48, 208, 0.08),
+        #ffffff
+    );">
+
+        <!-- Spinner Start -->
+ <div id="spinner" class="show w-100 vh-100 bg-white position-fixed top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center" style="z-index:9999;">
+  
+  <!-- Logo -->
+  <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+       alt="Cya Beauty Empire"
+       style="height:80px; width:auto; margin-bottom:20px;">
+
+  <!-- Nom -->
+  <div class="text-center mb-4">
+    <p style="font-family:Georgia,serif; font-size:16px; font-weight:700; color:#6B1FA0; letter-spacing:2px; margin:0;">CYA BEAUTY</p>
+    <p style="font-family:Georgia,serif; font-size:10px; color:#9B30D0; letter-spacing:5px; margin:0;">EMPIRE</p>
+  </div>
+
+  <!-- Spinner violet -->
+  <div style="display:flex; gap:8px;">
+  <div style="width:10px; height:10px; border-radius:50%; background:#9B30D0; animation: bounce 1s infinite alternate;"></div>
+  <div style="width:10px; height:10px; border-radius:50%; background:#c56ef5; animation: bounce 1s infinite alternate 0.8s;"></div>
+  <div style="width:10px; height:10px; border-radius:50%; background:#9B30D0; animation: bounce 1s infinite alternate 0.8s;"></div>
+</div>
+
+</div>
+
+<style>
+@keyframes bounce {
+  from { transform: translateY(0); opacity:0.5; }
+  to   { transform: translateY(-10px); opacity:1; }
+}
+</style>
+        <!-- Spinner End -->
+
+        
+ 
+  <!-- ==============message d'alerte======================== -->
+{% if messages %}
+  {% for message in messages %}
+  <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-body p-4 text-center">
+
+          <!-- Icône success -->
+          {% if message.tags == 'success' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#ecfdf5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-check-circle text-success fs-4"></i>
+          </div>
+          {% endif %}
+
+          <!-- Icône error -->
+          {% if message.tags == 'error' %}
+          <div class="mb-3" style="width:52px;height:52px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+            <i class="bi bi-x-circle text-danger fs-4"></i>
+          </div>
+          {% endif %}
+
+          <p class="text-muted small mb-4">{{ message }}</p>
+
+          <button style="background-color:#9B30D0;" 
+                  class="text-white btn rounded-pill px-4" 
+                  data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+<!-- =================NAVBAR======================================================== -->
+
+<style>
+@keyframes navSlideDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.navbar-cya {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(155, 48, 208, 0.15);
+  animation: navSlideDown 0.5s ease both;
+}
+
+.nav-icon-link {
+  transition: transform 0.2s ease, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-icon-link:hover { transform: translateY(-3px); color: #9B30D0 !important; }
+.nav-icon-link:hover i { color: #9B30D0 !important; }
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+.navbar-brand:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.search-wrapper {
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  border: 1.5px solid #e0caf5 !important;
+  border-radius: 999px;
+  padding: 8px 44px 8px 16px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.search-input:focus {
+  border-color: #9B30D0 !important;
+  box-shadow: 0 0 0 3px rgba(155, 48, 208, 0.12) !important;
+  outline: none;
+}
+
+.search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #9B30D0;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+  
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .search-input {
+    font-size: 11px;
+
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+
+/* MOBILE uniquement */
+@media (max-width: 767px) {
+  #main-navbar .container {
+    max-width: 100% !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .brand-logo  { height: 38px !important; }
+  .brand-title { font-size: 9px !important;  letter-spacing: 1px !important; }
+  .brand-sub   { font-size: 7px !important;  letter-spacing: 2px !important; }
+
+  .search-wrapper {
+    max-width: 100% !important;
+    flex: 1 !important;
+    margin-right: 6px !important;  /* ← petit espace à droite */
+  }
+
+  /* force le parent à ne pas centrer mais à étirer */
+  .d-flex.justify-content-center.flex-grow-1.mx-2 {
+    justify-content: stretch !important;
+    margin-left: 6px !important;
+    margin-right: 0 !important;
+  }
+
+  .search-input {
+    font-size: 11px;
+    padding: 7px 40px 7px 14px;
+  }
+
+  .search-input::placeholder {
+    font-size: 10px;
+    color: #bba0d4;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand-logo  { height: 48px !important; }
+  .brand-title { font-size: 11px !important; letter-spacing: 1.5px !important; }
+  .brand-sub   { font-size: 8px !important;  letter-spacing: 3px !important; }
+}
+
+
+</style>
+
+
+
+<div class="container-fluid fixed-top navbar-cya " id="main-navbar">
+  <div class="container px-0">
+    <nav class="navbar navbar-light navbar-expand-xl flex-nowrap">
+
+      <!-- LOGO : exactement comme l'original -->
+      <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2 py-2">
+        <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+             alt="Cya Beauty Empire"
+             class="brand-logo"
+             style="height:70px; width:auto;">
+        <div class="d-flex flex-column lh-1">
+          <span class="brand-title"
+                style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#6B1FA0; letter-spacing:2px;">
+            CYA BEAUTY
+          </span>
+          <span class="brand-sub"
+                style="font-family:Georgia,serif; font-size:10px; color:#9B30D0; letter-spacing:5px;">
+            EMPIRE
+          </span>
+        </div>
+      </a>
+
+      <!-- CONTENU DROITE : exactement comme l'original -->
+      <div class="d-flex flex-grow-1 justify-content-between align-items-center flex-nowrap">
+
+        <!-- SEARCH : exactement comme l'original -->
+        <div class="d-flex justify-content-center flex-grow-1 mx-2">
+          <div class="search-wrapper">
+            <input type="text"
+                   class="search-input"
+                   placeholder="Recherchez des produits"
+                   id="search">
+            <button class="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ICÔNES : exactement comme l'original -->
+        <div class="d-flex align-items-center ms-3 flex-shrink-0 gap-5 d-none d-md-flex">
+          <a href="{% url 'panier' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-cart" style="font-size:22px;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ len_panier }}</span>
+          </a>
+          <a href="{% url 'commandes' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-file-earmark-text" style="font-size:22px;"></i> 
+          </a>
+          <a href="{% url 'user' %}" class="position-relative nav-icon-link text-dark">
+            <i class="bi bi-person" style="font-size:30px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</div>
+
+
+<!-- =================CAROUSOL======================================================== -->
+
+
+
+<style>
+
+  
+
+/* Permettre le scroll horizontal uniquement sur mobile */
+@media (max-width: 768px) {
+  .nav-secondaire .nav {
+    overflow-x: auto; /* active le scroll horizontal */
+    -webkit-overflow-scrolling: touch; /* scroll fluide sur iOS */
+  }
+  .search-input {
+  width: 100%;
+  border: 1.5px solid #e0caf5 !important;
+  border-radius: 999px;
+  padding: 8px 44px 8px 16px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+  /* Optionnel : masquer la scrollbar sur mobile */
+  .nav-secondaire .nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+
+
+
+    .scroll-hidden {
+    -ms-overflow-style: none;  /* IE et Edge */
+    scrollbar-width: none;      /* Firefox */
+}
+
+.scroll-hidden::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari, Opera */
+}
+                .s i{
+        font-size: 25px;
+
+    }
+     .s i:hover{
+        color: #9B30D0;
+     }
+
+    .form-control:focus{
+             border: 1px solid #9B30D0;
+                    box-shadow: none;
+                    outline: none;
+                                             
+        }
+
+
+
+
+
+
+        /* Uniquement pour l'aspect visuel "Luxe" (Flou et dégradé) */
+      #heroCarousel .carousel-item { height: 100vh; } 
+        
+        .glass-panel {
+            background: rgba(236, 230, 230, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+        }
+
+        .overlay-dark {
+            background: linear-gradient(to right, rgba(0,0,0,0.7), transparent);
+        }
+
+        /* L'animation que tu as demandée pour le professionnalisme */
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+/* Animation & Design élégant */
+.feature-card {
+  background: #fff;
+  border-radius: 15px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card .icon {
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover .icon {
+  transform: rotate(15deg) scale(1.2);
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+  .feature-card {
+    padding: 2rem 1rem;
+  }
+}
+     
+
+</style>
+
+
+
+
+<br>
+
+<br>
+<br>
+
+<style>
+  /* Mobile uniquement */
+@media (max-width: 767px) {
+  .search-wrapper {
+    flex: 0 0 70%;
+  }
+
+  .search-input {
+    font-size: 12px;
+  }
+
+  .search-input::placeholder {
+    font-size: 11px;
+    color: #bba0d4;
+  }
+
+  #main-navbar .container {
+    max-width: 100% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+</style>
+
+
+
+
+<div>
+
+
+
+
+<style>
+.hero-carousel { height: 600px; }
+.hero-carousel .carousel-item { height: 520px; }
+.hero-carousel .carousel-item img { height: 100%; width: 100%; object-fit: cover; }
+
+.overlay-dark {
+  background: linear-gradient(100deg, rgba(10,0,20,0.85) 0%, rgba(10,0,20,0.5) 55%, rgba(10,0,20,0.1) 100%);
+}
+
+.glass-panel {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c084f5;
+  border: 1px solid rgba(192,132,245,0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 46px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+}
+.hero-title span { color: #c084f5; font-style: italic; }
+
+.hero-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+.btn-cya {
+  background: #9B30D0;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-cya:hover { background: #7A22A8; color: #fff; transform: scale(1.04); }
+
+/* Animation entrée */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.carousel-item.active .animate-fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* Indicateurs custom */
+.carousel-indicators [data-bs-target] {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  border: none;
+  margin: 0 5px;
+  transition: width 0.3s, background 0.3s, border-radius 0.3s;
+}
+.carousel-indicators .active {
+  width: 28px;
+  border-radius: 999px;
+  background: #9B30D0;
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+<div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+
+  <div class="carousel-inner h-100">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active h-100">
+      <img src="{% static 'css/img/woman-holding-cosmetic-cream-jar-min.jpg' %}" alt="Soins visage">
+      <div class="position-absolute top-0 start-0 w-100 h-100 overlay-dark d-flex align-items-center">
+        <div class="container">
+          <div class="col-lg-6 col-md-8 animate-fade-up">
+            <div class="glass-panel p-4 p-md-5 text-white d-flex flex-column gap-3">
+              <span class="hero-tag">Nouvelle collection </span>
+              <h1 class="hero-title">Sublimez votre<br><span>éclat naturel</span></h1>
+              <p class="hero-desc">Des produits haut de gamme conçus pour révéler votre beauté et booster votre confiance.</p>
+              <div>
+                <a href="#produits" class="btn btn-cya">Acheter maintenant</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item h-100">
+      <img src="{% static 'css/img/collection-beauty-products-with-copy-space-min.jpg' %}" alt="Collection beauté">
+      <div class="position-absolute top-0 start-0 w-100 h-100 overlay-dark d-flex align-items-center">
+        <div class="container">
+          <div class="col-lg-6 col-md-8 animate-fade-up">
+            <div class="glass-panel p-4 p-md-5 text-white d-flex flex-column gap-3">
+              <span class="hero-tag">Soins premium</span>
+              <h1 class="hero-title">Révélez votre<br><span>beauté unique</span></h1>
+              <p class="hero-desc">Nos soins personnalisés prennent soin de chaque détail pour sublimer votre peau et vos cheveux.</p>
+              <div>
+                <a href="#produits" class="btn btn-cya">Découvrir</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item h-100">
+      <img src="{% static 'css/img/front-view-woman-holding-perfume-min.jpg' %}" alt="Parfums">
+      <div class="position-absolute top-0 start-0 w-100 h-100 overlay-dark d-flex align-items-center">
+        <div class="container">
+          <div class="col-lg-6 col-md-8 animate-fade-up">
+            <div class="glass-panel p-4 p-md-5 text-white d-flex flex-column gap-3">
+              <span class="hero-tag">Parfums exclusifs</span>
+              <h1 class="hero-title">L'excellence à<br><span>chaque geste</span></h1>
+              <p class="hero-desc">Des produits sélectionnés avec soin pour garantir des résultats visibles et une peau éclatante.</p>
+              <div>
+                <a href="#produits" class="btn btn-cya">Explorer</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Indicateurs -->
+  <div class="carousel-indicators mb-3">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- --------------------------------------------------- -->
+
+
+<!-- ===================SOUS CAROUSOL============================================= -->
+
+
+<section class="py-5 ">
+  <div class="container">
+    <div class="row g-4 text-center">
+
+      <!-- Card 1 -->
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm p-4">
+          <div class="icon mb-3">
+            <i class="fa-solid fa-leaf fa-2x text-success"></i>
+          </div>
+          <h5 class="fw-bold">100% Naturel</h5>
+          <p class="text-muted small">Des ingrédients rigoureusement sélectionnés pour le respect de votre peau.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm p-4">
+          <div class="icon mb-3">
+            <i class="fa-solid fa-truck-fast fa-2x text-warning"></i>
+          </div>
+          <h5 class="fw-bold">Livraison Express</h5>
+          <p class="text-muted small">Recevez vos produits préférés en 48h .</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm p-4">
+          <div class="icon mb-3">
+            <i class="fa-solid fa-shield-heart fa-2x text-danger"></i>
+          </div>
+          <h5 class="fw-bold">Testé Cliniquement</h5>
+          <p class="text-muted small">Approuvé par des dermatologues pour garantir une sécurité maximale.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm p-4">
+          <div class="icon mb-3">
+            <i class="fa-solid fa-star fa-2x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">4.9/5 Avis Clients</h5>
+          <p class="text-muted small">Plus de 10 000 femmes nous font confiance au quotidien.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background:#fff;" id="about">
+  <div class="container">
+        <!-- En-tête -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="font-size: clamp(22px, 4vw, 32px); letter-spacing: -0.5px;">
+         À <span style="color:#9B30D0;">Propos</span>
+      </h2>
+
+    </div>
+
+
+    <!-- TITRE CENTRÉ -->
+<div class="row align-items-center g-5">
+
+  <!-- TEXTE À GAUCHE -->
+  <div class="col-12 col-md-6">
+    <p style="font-size:14px; color:#666; line-height:1.9; margin-bottom:12px; text-align:justify;">
+      Bienvenue chez <strong style="color:#6B1FA0;">Cya Beauty Empire</strong>, votre référence beauté au Bénin.
+      Nous vous proposons une sélection soigneuse de produits cosmétiques haut de gamme : soins du visage,
+      soins du corps, parfums et maquillage, pour révéler votre beauté au quotidien.
+    </p>
+    <p style="font-size:14px; color:#666; line-height:1.9; margin-bottom:28px; text-align:justify;">
+      Chez nous, qualité et authenticité ne sont pas de simples mots ils sont la promesse que nous tenons
+      envers chacune de nos clientes, chaque jour.
+    </p>
+
+    <div class="d-flex gap-4 mb-4">
+      <div>
+        <p style="font-size:22px; font-weight:700; color:#6B1FA0; margin:0;">500+</p>
+        <p style="font-size:12px; color:#9B30D0; margin:0;">Produits</p>
+      </div>
+      <div style="width:1px; background:#e0caf5;"></div>
+      <div>
+        <p style="font-size:22px; font-weight:700; color:#6B1FA0; margin:0;">1k+</p>
+        <p style="font-size:12px; color:#9B30D0; margin:0;">Clientes</p>
+      </div>
+      <div style="width:1px; background:#e0caf5;"></div>
+      <div>
+        <p style="font-size:22px; font-weight:700; color:#6B1FA0; margin:0;">5★</p>
+        <p style="font-size:12px; color:#9B30D0; margin:0;">Avis</p>
+      </div>
+    </div>
+
+    <!-- BOUTON ICI DANS LA COLONNE -->
+    <a href="#produits" style="display:inline-block; background:#9B30D0; color:white; padding:12px 28px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; letter-spacing:.5px;   
+           transition: background 0.2s, transform 0.15s;"
+       class="btn-cya"
+       onmouseover="this.style.background='#7A22A8'; this.style.transform='scale(1.04)';"
+       onmouseout="this.style.background='#9B30D0'; this.style.transform='scale(1)';">
+      Découvrir nos produits
+    </a>
+  </div>
+
+  <!-- IMAGE À DROITE -->
+  <div class="col-12 col-md-6">
+    <div style="position:relative;">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&q=80"
+           alt="Cya Beauty Empire"
+           style="width:100%; height:480px; object-fit:cover; border-radius:20px;">
+      <div style="position:absolute; bottom:24px; left:-16px; background:white; padding:14px 18px; border-radius:14px; box-shadow:0 8px 24px rgba(155,48,208,0.15);">
+        <p style="font-size:11px; color:#9B30D0; margin:0; font-weight:600;">✨ Qualité Premium</p>
+        <p style="font-size:12px; color:#333; margin:0;">Produits certifiés</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+
+<!-- =================CATEGORIES======================================================== -->
+<section class="py-5  position-relative overflow-hidden">
+  
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container position-relative" style="z-index: 1;" >
+     <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">
+        Découvrez Nos <span style="color:#9B30D0;">Produits</span>
+      </h2>
+      <p class="text-muted small">Qualité garantie pour chaque article</p>
+    </div>
+<style>
+.cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #666;
+    font-size: 13.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    width: 100%;
+}
+.cat-btn:hover { border-color: #9B30D0; color: #9B30D0; background: #F5E8FB; }
+.cat-btn.active { background: #9B30D0; color: #fff; border-color: #9B30D0; font-weight: 500; }
+.cat-btn i { font-size: 15px; }
+</style>
+
+<div id="produits"></div>
+<nav aria-label="Catégories " class="my-3">
+  <div class="row g-2 justify-content-center">
+
+    <div class="col-4 col-md-auto">
+      <button class="cat-btn"   onclick="filter('Tout' , this)">
+        <i class="ti ti-layout-grid"></i> Tout
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn" onclick="filter('Soins du visage' , this)">
+        <i class="ti ti-sparkles"></i> Visage
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn "  onclick="filter('Soins des cheveux' , this)">
+        <i class="ti ti-wind"></i> Cheveux
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn" onclick="filter('Soins du corps' , this)">
+        <i class="ti ti-heart"></i> Corps
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn" onclick="filter('Parfums' , this)">
+        <i class="ti ti-flower"></i> Parfums
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn"  onclick="filter('Maquillage' , this)">
+        <i class="ti ti-palette"></i> Maquillages
+      </button>
+    </div>
+
+    <div class="col-4 col-md-auto">
+      <button
+       class="cat-btn"  onclick="filter('Ongles' , this)">
+        <i class="ti ti-nail"></i> Ongles
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+
+                <!-- <option value="Parfums">Parfums</option>
+                <option value="Ongles">Ongles</option>
+                <option value="Soins des cheveux">Soins des cheveux</option>
+                <option value="Soins du visage">Soins du visage</option>
+                <option value="Soins du corps">Soins du corps</option>
+                <option value="Maquillage">Maquillage</option> -->
+<!-- =================ARTICLES======================================================== -->
+    <div class="row g-3 g-md-4 mt-4" id="Articles">
+      {% for article in articles %}
+      <div class="card-item col-6 col-md-4 col-lg-3">
+  <div class=" card product-card border-0 shadow-sm h-100">
+
+    <div class="position-relative overflow-hidden">
+      <img src="{{ article.fichier.url }}" class="card-img-top product-img" alt="{{ article.Nom }}">
+
+
+      <!-- PRIX + PANIER SUR L'IMAGE -->
+      <div class="position-absolute bottom-0 end-0 m-2 d-flex align-items-center gap-1">
+    
+        <span style="background:#9B30D0; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px 20px 6px 20px; letter-spacing:.3px;">
+          {{ article.prix }} <small style="font-size:9px; font-weight:400;">FCFA</small>
+        </span>
+      </div>
+
+    </div>
+
+    <div class="card-body d-flex flex-column p-2 p-md-3">
+      <h6 class="fw-semibold text-truncate mb-1">
+        {{ article.Nom }}
+      </h6>
+
+      <p class="product-description text-muted mb-3">
+        {{ article.description }}
+      </p>
+           <p class="cat d-none" >
+        {{ article.categories }}
+      </p>
+
+
+<a href="{% url 'details' id_article=article.id %}"
+   style="background: linear-gradient(135deg, #9B30D0, #c56ef5); color:#fff; border-radius:10px; padding:8px 12px; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; width:100%; font-size:12px; font-weight:600; letter-spacing:.5px; box-shadow: 0 4px 12px rgba(155,48,208,0.3); transition: all .2s;"
+   onmouseover="this.style.boxShadow='0 6px 18px rgba(155,48,208,0.5)'; this.style.transform='translateY(-1px)';"
+   onmouseout="this.style.boxShadow='0 4px 12px rgba(155,48,208,0.3)'; this.style.transform='translateY(0)';">
+  <i class="bi bi-cart3" style="font-size:14px;"></i> Ajouter
+</a>
+    
+    </div>
+  </div>
+</div>
+      
+
+    
+      {% empty %}
+
+              <div style="text-align:center; padding: 40px 0;" id="empty">
+            <svg width="180" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="75" cy="70" r="40" fill="none" stroke="#aaa" stroke-width="4"/>
+                <line x1="105" y1="100" x2="128" y2="123" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="63" cy="63" r="4" fill="#aaa"/>
+                <circle cx="87" cy="63" r="4" fill="#aaa"/>
+                <path d="M62 85 Q75 77 88 85" fill="none" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+                <text x="20" y="35" font-size="12" fill="#ccc">✦</text>
+                <text x="125" y="45" font-size="12" fill="#ccc">✦</text>
+                <text x="110" y="125" font-size="12" fill="#ccc">✦</text>
+                <text x="30" y="128" font-size="12" fill="#ccc">✦</text>
+            </svg>
+            <h5 style="color:#555; margin-top:10px;">Aucun produit disponible</h5>
+            
+        </div>
+
+
+  
+
+   
+        {% endfor %}
+
+       
+      
+    </div>
+  </div>
+  </div>
+
+    <div class="text-center py-5 " id="noproduct"  >
+
+
+      </div>
+
+<style>
+/* --- ANIMATION DES TACHES DE COULEUR --- */
+.bg-blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none; /* Pour que les bulles ne bloquent pas le clic */
+}
+
+.blob {
+  position: absolute;
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.15; /* Très léger pour rester élégant */
+  animation: move 20s infinite alternate;
+}
+
+/* Bulle orange (ta couleur) */
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: #9B30D0;
+  top: -100px;
+  right: -100px;
+  animation-duration: 25s;
+}
+
+/* Bulle plus douce (Off-white ou Gold) */
+.blob-2 {
+  width: 350px;
+  height: 350px;
+  background: #9B30D0;
+  bottom: -50px;
+  left: -100px;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+/* Bulle centrale */
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: #c3926f;
+  top: 40%;
+  left: 30%;
+  opacity: 0.1;
+  animation-duration: 35s;
+}
+
+@keyframes move {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(100px, 50px) rotate(30deg); }
+}
+
+/* --- AJUSTEMENT POUR LES CARTES --- */
+/* On s'assure que les cartes ressortent bien avec un fond blanc pur */
+.product-card {
+  background: #ffffff !important;
+  /* On peut ajouter un effet Glassmorphism léger si tu aimes */
+  backdrop-filter: blur(5px);
+}
+</style>
+</section>
+
+
+
+
+
+<style>
+
+/* --- BASE CARD --- */
+.product-card {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid transparent !important; /* Bordure invisible par défaut */
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* --- HOVER EFFECTS --- */
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: #9B30D0 !important; /* Apparition de la bordure orange */
+  box-shadow: 0 12px 30px rgba(255, 106, 0, 0.15); /* Ombre légèrement teintée */
+}
+
+/* Animation du Panier au survol de la CARDE */
+.product-card:hover .cart- {
+  background-color: #9B30D0;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* --- IMAGE --- */
+.product-img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+/* --- ELEMENTS STYLES --- */
+.price {
+  color: #9B30D0;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.cart- {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 40px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9B30D0;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.product-description {
+  font-size: 13px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: bold;
+  color: black;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  .product-img {
+    height: 150px;
+  }
+  
+  .product-description {
+    font-size: 11px;
+    -webkit-line-clamp: 1; /* Une seule ligne pour rester propre */
+    margin-bottom: 8px !important;
+  }
+
+  .price {
+    font-size: 13px;
+  }
+
+  .cart- {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  /* Sur mobile, on garde l'effet si l'utilisateur clique/touche */
+  .product-card:active {
+    border-color: #9B30D0 !important;
+  }
+}
+</style>
+</section>
+
+
+
+
+
+<!-- ============================== SECTION AVIS CLIENTS =============================== -->
+<section class="py-5 " id="avis">
+  <div class="container">
+
+    <!-- En-tête -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="font-size: clamp(22px, 4vw, 32px); letter-spacing:-0.5px">
+        Ce que disent nos <span style="color:#9B30D0;">Clients</span>
+      </h2>
+      <p class="text-muted mb-0" style="font-size:12px; letter-spacing:0.8px; text-transform:uppercase;">
+        Témoignages vérifiés
+      </p>
+  
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 justify-content-center mb-5">
+      <div class="col-4 col-sm-3 col-md-2">
+        <div class="text-center p-3 rounded-4 bg-white border" style="border-color:#f0f0f0 !important;">
+          <p class="fw-bold mb-0" style="font-size:22px; color:#9B30D0; font-family:Georgia,serif;">4.8</p>
+          <p class="text-muted mb-0" style="font-size:11px;">Note moyenne</p>
+        </div>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <div class="text-center p-3 rounded-4 bg-white border" style="border-color:#f0f0f0 !important;">
+          <p class="fw-bold mb-0" style="font-size:22px; color:#9B30D0; font-family:Georgia,serif;">1 240+</p>
+          <p class="text-muted mb-0" style="font-size:11px;">Clients satisfaits</p>
+        </div>
+      </div>
+      <div class="col-4 col-sm-3 col-md-2">
+        <div class="text-center p-3 rounded-4 bg-white border" style="border-color:#f0f0f0 !important;">
+          <p class="fw-bold mb-0" style="font-size:22px; color:#9B30D0; font-family:Georgia,serif;">98%</p>
+          <p class="text-muted mb-0" style="font-size:11px;">Recommandent</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel -->
+    <div id="carouselAvis" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+      <!-- Indicateurs -->
+      <div class="carousel-indicators mb-0" style="bottom:-40px;">
+        <button type="button" data-bs-target="#carouselAvis" data-bs-slide-to="0"
+                class="active rounded-circle"
+                style="width:8px; height:8px; background:#A569BD; border:none; opacity:1;"
+                aria-current="true" aria-label="Avis 1"></button>
+        <button type="button" data-bs-target="#carouselAvis" data-bs-slide-to="1"
+                class="rounded-circle"
+                style="width:8px; height:8px; background:#ccc; border:none; opacity:1;"
+                aria-label="Avis 2"></button>
+        <button type="button" data-bs-target="#carouselAvis" data-bs-slide-to="2"
+                class="rounded-circle"
+                style="width:8px; height:8px; background:#ccc; border:none; opacity:1;"
+                aria-label="Avis 3"></button>
+      </div>
+
+      <div class="carousel-inner pb-5">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row g-3 px-1 px-md-2">
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-white rounded-4 p-4 h-100 border" style="border-color:#ffe4d4 !important; border-width:1.5px !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Livraison ultra rapide, produit conforme à la description. Je commande régulièrement et je n'ai jamais été déçue. Service client très réactif !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#faeeda; color:#854f0b; font-size:13px;">AM</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Aïcha M.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Cliente fidèle · Cotonou</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 d-none d-md-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Les articles sont de très bonne qualité. Le packaging est soigné et les prix restent accessibles. Je recommande vivement cette boutique à mon entourage.
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#e1f5ee; color:#0f6e56; font-size:13px;">KD</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Kofi D.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Nouveau client · Lomé</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star-half-alt" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Ma commande est arrivée en parfait état. Les photos correspondent exactement aux articles reçus. Une vraie boutique de confiance, je reviendrai !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#faece7; color:#993c1d; font-size:13px;">FB</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Fatou B.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Cliente fidèle · Calavi</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row g-3 px-1 px-md-2">
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-white rounded-4 p-4 h-100 border" style="border-color:#ffe4d4 !important; border-width:1.5px !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Très satisfait de mon achat. Le rapport qualité-prix est excellent. J'ai hésité longtemps mais je ne regrette pas du tout mon choix !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#e6f1fb; color:#185fa5; font-size:13px;">YT</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Yves T.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Client · Parakou</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star-half-alt" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 d-none d-md-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#f4a261; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Magnifique boutique en ligne ! Les produits sont authentiques et la livraison soignée. L'équipe répond vite sur WhatsApp. Je note 5/5 sans hésiter.
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#fbeaf0; color:#993556; font-size:13px;">MN</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Marie N.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Cliente fidèle · Porto-Novo</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Commande reçue en 48h, emballage impeccable. Les articles dépassent mes attentes en termes de qualité. Je reviendrai certainement commander ici.
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#eaf3de; color:#3b6d11; font-size:13px;">SR</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Serge R.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Client · Ouidah</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="row g-3 px-1 px-md-2">
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-white rounded-4 p-4 h-100 border" style="border-color:#ffe4d4 !important; border-width:1.5px !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Excellent service ! On m'a tenu informée à chaque étape de la livraison. Le produit est exactement comme sur les photos. Merci beaucoup !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#faeeda; color:#854f0b; font-size:13px;">LC</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Laure C.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Cliente · Parakou</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 d-none d-md-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Première commande et je suis conquis. Prix honnête, qualité au rendez-vous. J'ai même recommandé la boutique à mes collègues. À très bientôt !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#e6f1fb; color:#185fa5; font-size:13px;">BK</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Bienvenu K.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Nouveau client · Bohicon</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star-half-alt" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-flex">
+              <div class="bg-white rounded-4 p-4 h-100 border w-100" style="border-color:#f0f0f0 !important;">
+                <p style="font-size:40px; line-height:0.8; color:#9B30D0; opacity:0.3; font-family:Georgia,serif; margin-bottom:12px;">"</p>
+                <p class="text-muted fst-italic mb-4" style="font-size:13.5px; line-height:1.7;">
+                  Très belle expérience d'achat. Le site est simple à utiliser, le paiement sécurisé et la livraison rapide. Je n'achèterai plus ailleurs !
+                </p>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color:#f0f0f0 !important;">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle fw-semibold flex-shrink-0"
+                       style="width:40px; height:40px; background:#fbeaf0; color:#993556; font-size:13px;">OA</div>
+                  <div class="flex-grow-1">
+                    <p class="fw-semibold mb-0" style="font-size:13px; color:#1a1a1a;">Olivia A.</p>
+                    <p class="text-muted mb-0" style="font-size:11px;">Cliente fidèle · Calavi</p>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                    <i class="fa fa-star" style="color:#9B30D0; font-size:11px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /.carousel-inner -->
+
+      <!-- Flèches navigation -->
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#carouselAvis" data-bs-slide="prev"
+              style="width:42px; height:42px; background:white; border:1px solid #e0e0e0;
+                     border-radius:50%; top:50%; transform:translateY(-60%); left:-10px;
+                     opacity:1; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <i class="fa fa-chevron-left" style="color:#9B30D0; font-size:13px;"></i>
+        <span class="visually-hidden">Précédent</span>
+      </button>
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#carouselAvis" data-bs-slide="next"
+              style="width:42px; height:42px; background:white; border:1px solid #e0e0e0;
+                     border-radius:50%; top:50%; transform:translateY(-60%); right:-10px;
+                     opacity:1; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <i class="fa fa-chevron-right" style="color:#9B30D0; font-size:13px;"></i>
+        <span class="visually-hidden">Suivant</span>
+      </button>
+
+    </div><!-- /.carousel -->
+
+  </div>
+</section>
+
+<!-- Style indicateurs actifs -->
+<style>
+  #carouselAvis .carousel-indicators [data-bs-slide-to].active {
+    background: #9B30D0 !important;
+  }
+  #carouselAvis .carousel-indicators button {
+    background: #ddd !important;
+    border-radius: 50% !important;
+  }
+</style>
+
+
+
+
+
+<section class="py-5" id="contact">
+  <div class="container">
+
+    <!-- En-tête -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="font-size: clamp(22px, 4vw, 32px); letter-spacing: -0.5px;">
+        Nous <span style="color:#9B30D0;">Contacter</span>
+      </h2>
+
+    </div>
+
+    <div class="row g-4 align-items-stretch justify-content-center">
+
+   
+
+      <!-- ===== COLONNE FORMULAIRE ===== -->
+      <div class="col-12 col-md-7">
+        <div class="bg-white rounded-4 p-4 p-md-5 h-100 border" style="border-color:#f0f0f0 !important;">
+
+          <form method="POST" action="https://formspree.io/f/xdabwglk" >
+            {% csrf_token %}
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-semibold" style="font-size:13px; color:#444;">Nom</label>
+                <input type="text" name="nom" class="form-control rounded-3"
+                       placeholder="Votre nom"
+                       style="font-size:13px; border-color:#e8e8e8; padding:10px 14px;"
+                       required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-semibold" style="font-size:13px; color:#444;">Prenom</label>
+                <input type="text" name="prenom" class="form-control rounded-3"
+                       placeholder="Votre prénom"
+                       style="font-size:13px; border-color:#e8e8e8; padding:10px 14px;"
+                       required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" style="font-size:13px; color:#444;">Email</label>
+                <input type="email" name="email" class="form-control rounded-3"
+                       placeholder="votre@email.com"
+                       style="font-size:13px; border-color:#e8e8e8; padding:10px 14px;"
+                       required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" style="font-size:13px; color:#444;">Sujet</label>
+                <input type="text" name="sujet" class="form-control rounded-3"
+                       placeholder="Ex: Question sur une commande"
+                       style="font-size:13px; border-color:#e8e8e8; padding:10px 14px;">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" style="font-size:13px; color:#444;">Message</label>
+                <textarea name="message" class="form-control rounded-3" rows="4"
+                          placeholder="Décrivez votre demande..."
+                          style="font-size:13px; border-color:#e8e8e8; padding:10px 14px; resize:vertical;"
+                          required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="w-100 py-3 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2"
+                        style="background:#9B30D0; color:white; font-size:14px; border:none; transition:background 0.2s; 
+                              ">
+                  <i class="fa fa-paper-plane"></i>
+                  Envoyer le message
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Focus style pour les inputs -->
+<style>
+  .form-control:focus {
+    border-color: #9B30D0 !important;
+    box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.12) !important;
+  }
+</style>
+
+<!-- =================navmobile===================================== -->
+
+<style>
+.bottom-nav {
+  background: #ffffff;
+  box-shadow: 0 -4px 20px rgba(155, 48, 208, 0.12);
+  padding: 8px 0;
+  animation: slideUp 0.4s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+  color: #aaa;
+  transition: color 0.2s, transform 0.2s;
+  padding: 4px 0;
+  position: relative;
+  gap: 3px;
+}
+
+.bottom-nav-link i {
+  font-size: 22px;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), color 0.2s;
+}
+
+.bottom-nav-link small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.bottom-nav-link:hover,
+.bottom-nav-link.active {
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active i {
+  transform: translateY(-3px) scale(1.15);
+  color: #9B30D0;
+}
+
+.bottom-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: #9B30D0;
+  border-radius: 999px;
+}
+
+.bottom-nav-link:hover i {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.bnav-badge {
+  position: absolute;
+  top: 0px;
+  right: calc(50% - 22px);
+  background: #e53935;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+}
+
+
+@media (max-width: 768px){
+    body{
+        padding-bottom:75px !important;    
+    }
+}
+
+
+   
+</style>
+
+
+<nav class="navbar fixed-bottom bottom-nav d-md-none">
+  <div class="container-fluid d-flex flex-nowrap justify-content-between px-2">
+
+    <a href="{% url 'index' %}" class="bottom-nav-link active ">
+      <i class="bi bi-house"></i>
+      <small>Accueil</small>
+    </a>
+
+    <a href="{% url 'commandes' %}" class="bottom-nav-link">
+      <i class="bi bi-file-earmark-text"></i>
+      <small>Commandes</small>
+    </a>
+
+    <a href="{% url 'panier' %}" class="bottom-nav-link">
+      <i class="bi bi-cart"></i>
+      {% if len_panier %}
+      <span class="bnav-badge">{{ len_panier }}</span>
+      {% endif %}
+      <small>Panier</small>
+    </a>
+
+    <a href="{% url 'user' %}" class="bottom-nav-link ">
+      <i class="bi bi-person"></i>
+      <small>Compte</small>
+    </a>
+
+  </div>
+</nav>
+
+
+
+
+<!-- !-- ===== FOOTER ===== --> 
+<footer style="background:#2b0e33; color:white;">
+
+  <!-- Bande supérieure -->
+  <div style="border-bottom: 1px solid #2a2a2a;">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+
+        <!-- Logo -->
+        <div class="col-12 col-md-4">
+     <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2 py-2">
+  <img src="{% static 'css/img/1778010800118-removebg-preview.png' %}"
+       alt="Cya Beauty Empire"
+       class="brand-logo"
+       style="height:70px; width:auto; background:white; border-radius:8px; padding:4px;">
+  <div class="d-flex flex-column lh-1">
+    <span class="brand-title"
+          style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:#fff; letter-spacing:2px;">
+      CYA BEAUTY
+    </span>
+    <span class="brand-sub"
+          style="font-family:Georgia,serif; font-size:10px; color:rgba(255,255,255,0.75); letter-spacing:5px;">
+      EMPIRE
+    </span>
+  </div>
+</a>
+          <p class="mb-0 mt-1" style="font-size:12px; color:#666;">Qualité garantie · Livraison rapide</p>
+        </div>
+
+        <!-- Slogan centre -->
+        <div class="col-12 col-md-4 text-md-center d-none d-md-block">
+          <span class="px-3 py-1 rounded-pill" style="background:#1a1a1a; font-size:12px; color:#888; border:1px solid #2a2a2a;">
+            <i class="fa fa-shield-alt me-1" style="color:#9B30D0;"></i> Achat sécurisé & garanti
+          </span>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="col-12 col-md-4 d-flex gap-2 justify-content-md-end">
+          <a href="https://www.facebook.com/share/1FVfi6bEWS/" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-facebook-f" style="font-size:13px;"></i>
+          </a>
+   
+          <a href="https://wa.me/2290155846232" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-whatsapp" style="font-size:13px;"></i>
+          </a>
+          <a href="https://www.tiktok.com/@cyabeautyempire?_r=1&_t=ZN-96DDmueyIdy" class="d-flex align-items-center justify-content-center rounded-circle text-decoration-none"
+             style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;transition:all 0.2s;"
+             onmouseover="this.style.background='#9B30D0';this.style.borderColor='#9B30D0';this.style.color='white'"
+             onmouseout="this.style.background='#1a1a1a';this.style.borderColor='#2a2a2a';this.style.color='#aaa'">
+            <i class="fab fa-tiktok" style="font-size:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Corps principal -->
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Colonne 1 : À propos -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>À propos
+        </h6>
+        <p style="font-size:13px; line-height:1.8; color:#777;">
+          Votre boutique en ligne de confiance au Bénin. Nous proposons des produits de qualité avec une livraison rapide.
+        </p>
+        <div class="d-flex align-items-center gap-2 mt-3 p-2 rounded-3" style="background:#1a1a1a; border:1px solid #2a2a2a;">
+          <i class="fa fa-star" style="color:#9B30D0; font-size:13px;"></i>
+          <div>
+            <p class="mb-0 text-white" style="font-size:12px; font-weight:600;">4.8 / 5 — Excellent</p>
+            <p class="mb-0" style="font-size:11px; color:#666;">Basé sur 1 240+ avis clients</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne 2 : Infos boutique -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Infos boutique
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="#about" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> À propos de nous
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#contact" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Contactez-nous
+            </a>
+          </li>
+
+    
+   
+
+
+   
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Mon compte -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Mon compte
+        </h6>
+        <ul class="list-unstyled mb-0" style="font-size:13px;">
+          <li class="mb-2">
+            <a href="{% url 'user' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon profil
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'commandes' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mes commandes
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="{% url 'panier' %}" class="text-decoration-none d-flex align-items-center gap-2"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              <i class="fa fa-chevron-right" style="font-size:9px; color:#9B30D0;"></i> Mon panier
+            </a>
+          </li>
+
+          </li>
+   
+          <li>
+
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne 4 : Contact + paiement -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-semibold mb-3 text-white" style="font-size:14px; letter-spacing:0.5px;">
+          <span style="color:#9B30D0; margin-right:6px;">|</span>Contact
+        </h6>
+        <ul class="list-unstyled mb-4" style="font-size:13px;">
+          <li class="d-flex align-items-start gap-2 mb-3">
+            <i class="fa fa-map-marker-alt mt-1 flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <span style="color:#777;"> Cotonou<br>Bénin, Afrique de l'Ouest</span>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fa fa-envelope flex-shrink-0" style="color:#9B30D0; font-size:13px;"></i>
+            <a href="mailto:Beautyempireskin9@gmail.com" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              Beautyempireskin9@gmail.com
+            </a>
+          </li>
+          <li class="d-flex align-items-center gap-2 mb-3">
+            <i class="fab fa-whatsapp flex-shrink-0" style="color:#9B30D0; font-size:14px;"></i>
+            <a href="https://wa.me/2290155846232" class="text-decoration-none"
+               style="color:#777; transition:color 0.2s;"
+               onmouseover="this.style.color='#9B30D0'" onmouseout="this.style.color='#777'">
+              +229 0155846232
+            </a>
+          </li>
+    
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+
+<!-- Barre de copyright -->
+<div style="border-top:1px solid #1e1e1e; background:#0d0d0d;">
+  <div class="container py-3">
+    <div class="row align-items-center g-2">
+
+      <!-- Copyright -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          &copy; {% now "Y" %} Cya Beauty Empire. Tous droits réservés.
+        </p>
+      </div>
+
+      <!-- Liens légaux -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          <a href="{% url 'confidentialite' %}" class="text-decoration-none" style="color:#a3a2a2;">Politique de confidentialité</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'mentions-legales' %}" class="text-decoration-none" style="color:#a3a2a2;">Mentions légales</a>
+          &nbsp;|&nbsp;
+          <a href="{% url 'cgv' %}" class="text-decoration-none" style="color:#a3a2a2;">Conditions générales de vente</a>
+        </p>
+      </div>
+
+      <!-- Développeur -->
+      <div class="col-12 text-center">
+        <p class="mb-0" style="font-size:12px; color:#a3a2a2;">
+          Conception et développement par 
+          <a href="https://sergiodev-portfolio.vercel.app/" class="text-decoration-none" style="color:#9B30D0;">DigiTech</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</footer>
+ 
+
+
+
+        
+    <!-- JavaScript Libraries -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src=" {% static 'lib/easing/easing.min.js'%}"></script>
+    <script src=" {% static ' lib/waypoints/waypoints.min.js'%}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js'%}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js'%}"></script>
+
+    <!-- Template Javascript -->
+ 
+ <script>
+window.addEventListener("load", function() {
+    const spinner = document.getElementById("spinner");
+    if (spinner) {
+        spinner.classList.remove("show");
+    }
+});
+
+
+</script>
+<script>
+var myCarousel = new bootstrap.Carousel(document.querySelector('#testimonialCarousel'), {
+  interval: 3000,
+  ride: 'carousel'
+});
+</script>
+
+
+
+
+<script>
+function filter() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const cards = document.querySelectorAll('.card-item');
+  const Noneproduc=document.getElementById('Noneproduct')
+
+
+  let visibleCount = 0; // ✅ en dehors
+
+  cards.forEach(function(card) {
+    const text = card.textContent.toLowerCase();
+    const match = text.includes(search);
+
+    if (match) {
+      card.style.display = '';
+      visibleCount++; // ✅ on compte
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+if (visibleCount === 0) {
+
+      document.getElementById('noproduct').innerHTML = `
+        <div style="text-align:center; padding: 40px 0;">
+            <svg width="180" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="75" cy="70" r="40" fill="none" stroke="#aaa" stroke-width="4"/>
+                <line x1="105" y1="100" x2="128" y2="123" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="63" cy="63" r="4" fill="#aaa"/>
+                <circle cx="87" cy="63" r="4" fill="#aaa"/>
+                <path d="M62 85 Q75 77 88 85" fill="none" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+                <text x="20" y="35" font-size="12" fill="#ccc">✦</text>
+                <text x="125" y="45" font-size="12" fill="#ccc">✦</text>
+                <text x="110" y="125" font-size="12" fill="#ccc">✦</text>
+                <text x="30" y="128" font-size="12" fill="#ccc">✦</text>
+            </svg>
+            <h5 style="color:#555; margin-top:10px;">Aucun produit trouvé ${search}</h5>
+            
+        </div>
+    `;
+
+  document.getElementById('empty').textContent = '';
+
+} else {
+  document.getElementById('noproduct').style.display = "none";
+}
+}
+
+// événement
+document.getElementById('search').addEventListener('input', filter);
+</script>
+
+
+
+
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var myModal = new bootstrap.Modal(document.getElementById('alertModal'));
+    myModal.show();
+  });
+</script>
+
+
+
+<script>
+const msg = document.getElementById('msg');
+  function filter(valeur , btnClique) {
+    visibleCountE = 0;
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.style.background = '';
+        btn.style.color = '';
+    });
+
+    // Colorie le bouton cliqué
+    btnClique.style.background = '#9B30D0';
+    btnClique.style.color = 'white';
+
+
+    const cards = document.querySelectorAll('.card-item');
+    cards.forEach(div =>{
+      const element= div.querySelector('.cat')
+      const categorie= element.textContent.trim().toLowerCase() 
+
+
+
+      if (  categorie.includes(valeur.toLowerCase())){
+        div.style.display="block"
+        visibleCountE++;
+     
+
+  
+    
+      }
+      else{
+
+        div.style.display="none"
+
+  
+      }
+
+       if (valeur === "Tout"){
+        div.style.display="block"
+        visibleCountE++;
+       
+       
+        
+        
+        
+
+  
+      }
+     
+
+
+
+
+    })
+
+        const noproduct = document.getElementById('noproduct');
+    if (visibleCountE === 0) {
+           noproduct.innerHTML = `
+        <div style="text-align:center; padding: 40px 0;">
+            <svg width="180" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="75" cy="70" r="40" fill="none" stroke="#aaa" stroke-width="4"/>
+                <line x1="105" y1="100" x2="128" y2="123" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="63" cy="63" r="4" fill="#aaa"/>
+                <circle cx="87" cy="63" r="4" fill="#aaa"/>
+                <path d="M62 85 Q75 77 88 85" fill="none" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+                <text x="20" y="35" font-size="12" fill="#ccc">✦</text>
+                <text x="125" y="45" font-size="12" fill="#ccc">✦</text>
+                <text x="110" y="125" font-size="12" fill="#ccc">✦</text>
+                <text x="30" y="128" font-size="12" fill="#ccc">✦</text>
+            </svg>
+            <h5 style="color:#555; margin-top:10px;">Aucun produit trouvé</h5>
+            <p style="color:#aaa; font-size:14px;">Essayez une autre catégorie</p>
+        </div>
+    `;
+        document.getElementById('empty').textContent = '';
+    }
+
+    
+    else {
+        noproduct.textContent = '';
+    }
+
+
+
+
+
+
+
+  }
+
+  
+  
+</script>
